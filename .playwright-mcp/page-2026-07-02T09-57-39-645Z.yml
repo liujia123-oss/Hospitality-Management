@@ -1,0 +1,76 @@
+- generic [ref=e3]:
+  - navigation [ref=e32]:
+    - generic [ref=e34]:
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - img [ref=e38]
+          - generic [ref=e40]: 星海智店
+        - generic [ref=e41]:
+          - button "运营总览" [ref=e42] [cursor=pointer]
+          - button "客房管理" [ref=e43] [cursor=pointer]
+          - button "预订管理 3" [ref=e44] [cursor=pointer]:
+            - text: 预订管理
+            - generic [ref=e45]: "3"
+          - button "客户管理" [ref=e46] [cursor=pointer]
+          - button "数据分析" [active] [ref=e47] [cursor=pointer]
+      - generic [ref=e51] [cursor=pointer]:
+        - generic [ref=e52]: 李
+        - generic [ref=e53]:
+          - generic [ref=e54]: 李经理
+          - generic [ref=e55]: 超级管理员
+        - img [ref=e56]
+  - main [ref=e58]:
+    - generic [ref=e1473]:
+      - generic [ref=e1474]:
+        - generic [ref=e1476]:
+          - heading "本月入住热力图" [level=3] [ref=e1477]
+          - paragraph [ref=e1478]: 过去 30 天每日入住统计
+        - generic [ref=e1510]:
+          - generic [ref=e1511]: 7月1日
+          - generic [ref=e1512]: 7月30日
+      - generic [ref=e1513]:
+        - generic [ref=e1515]:
+          - generic [ref=e1516]:
+            - heading "月度营收趋势" [level=3] [ref=e1517]
+            - paragraph [ref=e1518]: 2026年度月营收统计（万元）
+          - img [ref=e1519]
+        - generic [ref=e1551]:
+          - generic [ref=e1552]:
+            - heading "月度入住率" [level=3] [ref=e1553]
+            - paragraph [ref=e1554]: 2026年月度入住率趋势
+          - img [ref=e1555]
+      - generic [ref=e1587]:
+        - generic [ref=e1589]:
+          - heading "房型热度排行" [level=3] [ref=e1590]
+          - paragraph [ref=e1591]: 按订单数量排名
+        - generic [ref=e1592]:
+          - generic [ref=e1593]:
+            - generic [ref=e1594]: "#1"
+            - generic [ref=e1596]:
+              - generic [ref=e1597]: 标准大床房
+              - generic [ref=e1598]: 486单 · ¥427,680
+          - generic [ref=e1601]:
+            - generic [ref=e1602]: "#2"
+            - generic [ref=e1604]:
+              - generic [ref=e1605]: 商务双床房
+              - generic [ref=e1606]: 320单 · ¥768,000
+          - generic [ref=e1609]:
+            - generic [ref=e1610]: "#3"
+            - generic [ref=e1612]:
+              - generic [ref=e1613]: 豪华大床房
+              - generic [ref=e1614]: 285单 · ¥478,800
+          - generic [ref=e1617]:
+            - generic [ref=e1618]: "#4"
+            - generic [ref=e1620]:
+              - generic [ref=e1621]: 行政套房
+              - generic [ref=e1622]: 210单 · ¥1,176,000
+          - generic [ref=e1625]:
+            - generic [ref=e1626]: "#5"
+            - generic [ref=e1628]:
+              - generic [ref=e1629]: 总统套房
+              - generic [ref=e1630]: 120单 · ¥1,536,000
+          - generic [ref=e1633]:
+            - generic [ref=e1634]: "#6"
+            - generic [ref=e1636]:
+              - generic [ref=e1637]: 经济单人间
+              - generic [ref=e1638]: 95单 · ¥45,600

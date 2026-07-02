@@ -1,0 +1,230 @@
+- generic [ref=e3]:
+  - navigation [ref=e32]:
+    - generic [ref=e34]:
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - img [ref=e38]
+          - generic [ref=e40]: 星海智店
+        - generic [ref=e41]:
+          - button "运营总览" [ref=e42] [cursor=pointer]
+          - button "客房管理" [ref=e43] [cursor=pointer]
+          - button "预订管理 3" [active] [ref=e44] [cursor=pointer]:
+            - text: 预订管理
+            - generic [ref=e45]: "3"
+          - button "客户管理" [ref=e46] [cursor=pointer]
+          - button "数据分析" [ref=e47] [cursor=pointer]
+      - generic [ref=e51] [cursor=pointer]:
+        - generic [ref=e52]: 李
+        - generic [ref=e53]:
+          - generic [ref=e54]: 李经理
+          - generic [ref=e55]: 超级管理员
+        - img [ref=e56]
+  - main [ref=e58]:
+    - generic [ref=e1074]:
+      - generic [ref=e1075]:
+        - generic [ref=e1076]:
+          - generic [ref=e1077]: 全部订单
+          - generic [ref=e1078]: "8"
+        - generic [ref=e1079]:
+          - generic [ref=e1080]: 已确认
+          - generic [ref=e1081]: "3"
+        - generic [ref=e1082]:
+          - generic [ref=e1083]: 已入住
+          - generic [ref=e1084]: "3"
+        - generic [ref=e1085]:
+          - generic [ref=e1086]: 预订金额
+          - generic [ref=e1087]: ¥80,400
+      - generic [ref=e1088]:
+        - generic [ref=e1089]:
+          - heading "预订列表" [level=3] [ref=e1090]
+          - generic [ref=e1091]:
+            - button "全部" [ref=e1092] [cursor=pointer]
+            - button "已确认" [ref=e1093] [cursor=pointer]
+            - button "已入住" [ref=e1094] [cursor=pointer]
+            - button "待确认" [ref=e1095] [cursor=pointer]
+            - button "已取消" [ref=e1096] [cursor=pointer]
+            - button "导出" [ref=e1097] [cursor=pointer]:
+              - img [ref=e1098]
+              - text: 导出
+        - table [ref=e1102]:
+          - rowgroup [ref=e1103]:
+            - row "订单号 客人 房号/房型 入住 - 离店 晚/金额 来源 状态" [ref=e1104]:
+              - columnheader [ref=e1105]:
+                - checkbox [ref=e1106] [cursor=pointer]
+              - columnheader "订单号" [ref=e1107]
+              - columnheader "客人" [ref=e1108]
+              - columnheader "房号/房型" [ref=e1109]
+              - columnheader "入住 - 离店" [ref=e1110]
+              - columnheader "晚/金额" [ref=e1111]
+              - columnheader "来源" [ref=e1112]
+              - columnheader "状态" [ref=e1113]
+              - columnheader [ref=e1114]
+          - rowgroup [ref=e1115]:
+            - row "BK20260702001 张 张三丰 138****8888 8801 总统套房 2026-07-02 → 2026-07-05 3晚 ¥38,400 官网 已入住" [ref=e1116] [cursor=pointer]:
+              - cell [ref=e1117]:
+                - checkbox [ref=e1118]
+              - cell "BK20260702001" [ref=e1119]
+              - cell "张 张三丰 138****8888" [ref=e1120]:
+                - generic [ref=e1121]:
+                  - generic [ref=e1122]: 张
+                  - generic [ref=e1123]:
+                    - generic [ref=e1124]: 张三丰
+                    - generic [ref=e1125]: 138****8888
+              - cell "8801 总统套房" [ref=e1126]:
+                - generic [ref=e1127]: "8801"
+                - generic [ref=e1128]: 总统套房
+              - cell "2026-07-02 → 2026-07-05" [ref=e1129]
+              - cell "3晚 ¥38,400" [ref=e1130]:
+                - generic [ref=e1131]: 3晚
+                - generic [ref=e1132]: ¥38,400
+              - cell "官网" [ref=e1133]
+              - cell "已入住" [ref=e1134]
+              - cell [ref=e1135]:
+                - img [ref=e1136]
+            - row "BK20260702002 李 李思思 139****6666 6605 豪华大床房 2026-07-03 → 2026-07-04 1晚 ¥1,680 携程 已确认" [ref=e1138] [cursor=pointer]:
+              - cell [ref=e1139]:
+                - checkbox [ref=e1140]
+              - cell "BK20260702002" [ref=e1141]
+              - cell "李 李思思 139****6666" [ref=e1142]:
+                - generic [ref=e1143]:
+                  - generic [ref=e1144]: 李
+                  - generic [ref=e1145]:
+                    - generic [ref=e1146]: 李思思
+                    - generic [ref=e1147]: 139****6666
+              - cell "6605 豪华大床房" [ref=e1148]:
+                - generic [ref=e1149]: "6605"
+                - generic [ref=e1150]: 豪华大床房
+              - cell "2026-07-03 → 2026-07-04" [ref=e1151]
+              - cell "1晚 ¥1,680" [ref=e1152]:
+                - generic [ref=e1153]: 1晚
+                - generic [ref=e1154]: ¥1,680
+              - cell "携程" [ref=e1155]
+              - cell "已确认" [ref=e1156]
+              - cell [ref=e1157]:
+                - img [ref=e1158]
+            - row "BK20260702003 王 王大明 137****9999 5512 商务双床房 2026-07-01 → 2026-07-03 2晚 ¥4,800 美团 已入住" [ref=e1160] [cursor=pointer]:
+              - cell [ref=e1161]:
+                - checkbox [ref=e1162]
+              - cell "BK20260702003" [ref=e1163]
+              - cell "王 王大明 137****9999" [ref=e1164]:
+                - generic [ref=e1165]:
+                  - generic [ref=e1166]: 王
+                  - generic [ref=e1167]:
+                    - generic [ref=e1168]: 王大明
+                    - generic [ref=e1169]: 137****9999
+              - cell "5512 商务双床房" [ref=e1170]:
+                - generic [ref=e1171]: "5512"
+                - generic [ref=e1172]: 商务双床房
+              - cell "2026-07-01 → 2026-07-03" [ref=e1173]
+              - cell "2晚 ¥4,800" [ref=e1174]:
+                - generic [ref=e1175]: 2晚
+                - generic [ref=e1176]: ¥4,800
+              - cell "美团" [ref=e1177]
+              - cell "已入住" [ref=e1178]
+              - cell [ref=e1179]:
+                - img [ref=e1180]
+            - row "BK20260702004 赵 赵小丽 136****7777 7708 行政套房 2026-07-02 → 2026-07-06 4晚 ¥22,400 官网 已入住" [ref=e1182] [cursor=pointer]:
+              - cell [ref=e1183]:
+                - checkbox [ref=e1184]
+              - cell "BK20260702004" [ref=e1185]
+              - cell "赵 赵小丽 136****7777" [ref=e1186]:
+                - generic [ref=e1187]:
+                  - generic [ref=e1188]: 赵
+                  - generic [ref=e1189]:
+                    - generic [ref=e1190]: 赵小丽
+                    - generic [ref=e1191]: 136****7777
+              - cell "7708 行政套房" [ref=e1192]:
+                - generic [ref=e1193]: "7708"
+                - generic [ref=e1194]: 行政套房
+              - cell "2026-07-02 → 2026-07-06" [ref=e1195]
+              - cell "4晚 ¥22,400" [ref=e1196]:
+                - generic [ref=e1197]: 4晚
+                - generic [ref=e1198]: ¥22,400
+              - cell "官网" [ref=e1199]
+              - cell "已入住" [ref=e1200]
+              - cell [ref=e1201]:
+                - img [ref=e1202]
+            - row "BK20260702005 陈 陈志远 135****5555 4402 标准大床房 2026-07-04 → 2026-07-05 1晚 ¥880 飞猪 待确认" [ref=e1204] [cursor=pointer]:
+              - cell [ref=e1205]:
+                - checkbox [ref=e1206]
+              - cell "BK20260702005" [ref=e1207]
+              - cell "陈 陈志远 135****5555" [ref=e1208]:
+                - generic [ref=e1209]:
+                  - generic [ref=e1210]: 陈
+                  - generic [ref=e1211]:
+                    - generic [ref=e1212]: 陈志远
+                    - generic [ref=e1213]: 135****5555
+              - cell "4402 标准大床房" [ref=e1214]:
+                - generic [ref=e1215]: "4402"
+                - generic [ref=e1216]: 标准大床房
+              - cell "2026-07-04 → 2026-07-05" [ref=e1217]
+              - cell "1晚 ¥880" [ref=e1218]:
+                - generic [ref=e1219]: 1晚
+                - generic [ref=e1220]: ¥880
+              - cell "飞猪" [ref=e1221]
+              - cell "待确认" [ref=e1222]
+              - cell [ref=e1223]:
+                - img [ref=e1224]
+            - row "BK20260701006 刘 刘美丽 133****3333 5508 商务双床房 2026-07-05 → 2026-07-08 3晚 ¥7,200 携程 已确认" [ref=e1226] [cursor=pointer]:
+              - cell [ref=e1227]:
+                - checkbox [ref=e1228]
+              - cell "BK20260701006" [ref=e1229]
+              - cell "刘 刘美丽 133****3333" [ref=e1230]:
+                - generic [ref=e1231]:
+                  - generic [ref=e1232]: 刘
+                  - generic [ref=e1233]:
+                    - generic [ref=e1234]: 刘美丽
+                    - generic [ref=e1235]: 133****3333
+              - cell "5508 商务双床房" [ref=e1236]:
+                - generic [ref=e1237]: "5508"
+                - generic [ref=e1238]: 商务双床房
+              - cell "2026-07-05 → 2026-07-08" [ref=e1239]
+              - cell "3晚 ¥7,200" [ref=e1240]:
+                - generic [ref=e1241]: 3晚
+                - generic [ref=e1242]: ¥7,200
+              - cell "携程" [ref=e1243]
+              - cell "已确认" [ref=e1244]
+              - cell [ref=e1245]:
+                - img [ref=e1246]
+            - row "BK20260701007 周 周杰瑞 132****2222 7705 行政套房 2026-07-06 → 2026-07-07 1晚 ¥5,600 官网 已取消" [ref=e1248] [cursor=pointer]:
+              - cell [ref=e1249]:
+                - checkbox [ref=e1250]
+              - cell "BK20260701007" [ref=e1251]
+              - cell "周 周杰瑞 132****2222" [ref=e1252]:
+                - generic [ref=e1253]:
+                  - generic [ref=e1254]: 周
+                  - generic [ref=e1255]:
+                    - generic [ref=e1256]: 周杰瑞
+                    - generic [ref=e1257]: 132****2222
+              - cell "7705 行政套房" [ref=e1258]:
+                - generic [ref=e1259]: "7705"
+                - generic [ref=e1260]: 行政套房
+              - cell "2026-07-06 → 2026-07-07" [ref=e1261]
+              - cell "1晚 ¥5,600" [ref=e1262]:
+                - generic [ref=e1263]: 1晚
+                - generic [ref=e1264]: ¥5,600
+              - cell "官网" [ref=e1265]
+              - cell "已取消" [ref=e1266]
+              - cell [ref=e1267]:
+                - img [ref=e1268]
+            - row "BK20260701008 吴 吴小芳 131****1111 6602 豪华大床房 2026-07-07 → 2026-07-10 3晚 ¥5,040 美团 已确认" [ref=e1270] [cursor=pointer]:
+              - cell [ref=e1271]:
+                - checkbox [ref=e1272]
+              - cell "BK20260701008" [ref=e1273]
+              - cell "吴 吴小芳 131****1111" [ref=e1274]:
+                - generic [ref=e1275]:
+                  - generic [ref=e1276]: 吴
+                  - generic [ref=e1277]:
+                    - generic [ref=e1278]: 吴小芳
+                    - generic [ref=e1279]: 131****1111
+              - cell "6602 豪华大床房" [ref=e1280]:
+                - generic [ref=e1281]: "6602"
+                - generic [ref=e1282]: 豪华大床房
+              - cell "2026-07-07 → 2026-07-10" [ref=e1283]
+              - cell "3晚 ¥5,040" [ref=e1284]:
+                - generic [ref=e1285]: 3晚
+                - generic [ref=e1286]: ¥5,040
+              - cell "美团" [ref=e1287]
+              - cell "已确认" [ref=e1288]
+              - cell [ref=e1289]:
+                - img [ref=e1290]

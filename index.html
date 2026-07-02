@@ -13,35 +13,27 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-      background: #09090f;
-      color: #e4e4e7;
+      background: #0a0a14;
+      color: #e8eaed;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ===== 背景: 三层视觉系统 ===== */
+    /* ===== 背景层级 ===== */
+    /* Layer 1: 网格线 */
     body::before {
       content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      /* 网格线 */
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background-image:
-        linear-gradient(rgba(255,255,255,0.02) 0.5px, transparent 0.5px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 0.5px, transparent 0.5px);
+        linear-gradient(rgba(255,255,255,0.015) 0.5px, transparent 0.5px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 0.5px, transparent 0.5px);
       background-size: 64px 64px;
-      pointer-events: none;
     }
-    body::after {
-      content: '';
-      position: fixed;
-      z-index: 0;
-      pointer-events: none;
-      /* 两层光晕 */
-      width: 600px; height: 600px;
-      border-radius: 50%;
-      filter: blur(180px);
-      opacity: 0.08;
+    /* Layer 2: 光晕 */
+    .orb-1 {
+      position: fixed; z-index: 0; pointer-events: none;
+      width: 600px; height: 600px; border-radius: 50%;
+      filter: blur(180px); opacity: 0.08;
       top: -200px; right: -100px;
       background: #00d4ff;
       animation: orb-drift-1 30s ease-in-out infinite;
@@ -64,44 +56,91 @@
       33% { transform: translate(-60px,30px); }
       66% { transform: translate(50px,-50px); }
     }
+    /* Layer 3: Canvas 粒子 */
+    #particle-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
     /* ===== 滚动条 ===== */
-    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 6px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.2); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0,212,255,0.4); }
 
-    /* ===== 4 种卡片类型 ===== */
-    /* Raised - 统计卡片, KPI */
-    .card-raised {
-      background: #111122;
+    /* ===== CSS 动画 ===== */
+    @keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes glow-pulse { 0%,100% { box-shadow: 0 0 5px rgba(0,212,255,0.1), 0 0 20px rgba(0,212,255,0.05); } 50% { box-shadow: 0 0 15px rgba(0,212,255,0.3), 0 0 40px rgba(0,212,255,0.1); } }
+    @keyframes fade-in-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    @keyframes count-up { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+    @keyframes border-glow { 0%,100% { border-color: rgba(0,212,255,0.12); } 50% { border-color: rgba(0,212,255,0.5); } }
+    @keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes skeleton-pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.6; } }
+    @keyframes toast-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes toast-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(40px); } }
+    @keyframes modal-in { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes dropdown-in { from { opacity: 0; transform: translateY(-8px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes ripple-effect { to { transform: scale(4); opacity: 0; } }
+    @keyframes scan-line { 0% { top: -2px; } 100% { top: 100%; } }
+
+    .animate-float { animation: float 4s ease-in-out infinite; }
+    .animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+    .animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
+    .animate-shimmer { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent); background-size: 200% 100%; animation: shimmer 2s infinite; }
+    .animate-count-up { animation: count-up 0.5s ease-out forwards; }
+    .animate-border-glow { animation: border-glow 3s ease-in-out infinite; }
+    .animate-breathe { animation: breathe 2s ease-in-out infinite; }
+    .animate-skeleton { animation: skeleton-pulse 1.5s ease-in-out infinite; }
+    .animate-toast-in { animation: toast-in 0.3s ease-out forwards; }
+    .animate-toast-out { animation: toast-out 0.25s ease-in forwards; }
+    .animate-modal-in { animation: modal-in 0.2s ease-out forwards; }
+    .animate-dropdown-in { animation: dropdown-in 0.15s ease-out forwards; }
+
+    /* Stagger */
+    .stagger-1 { animation-delay: 0.05s; opacity: 0; }
+    .stagger-2 { animation-delay: 0.10s; opacity: 0; }
+    .stagger-3 { animation-delay: 0.15s; opacity: 0; }
+    .stagger-4 { animation-delay: 0.20s; opacity: 0; }
+    .stagger-5 { animation-delay: 0.25s; opacity: 0; }
+    .stagger-6 { animation-delay: 0.30s; opacity: 0; }
+    .stagger-7 { animation-delay: 0.35s; opacity: 0; }
+    .stagger-8 { animation-delay: 0.40s; opacity: 0; }
+
+    /* ===== 玻璃态卡片 ===== */
+    .glass-card {
+      background: rgba(255,255,255,0.025);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.15);
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      border-radius: 16px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .card-raised:hover {
-      border-color: rgba(255,255,255,0.1);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 28px rgba(0,0,0,0.25);
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0,212,255,0.25);
+      box-shadow: 0 8px 32px rgba(0,212,255,0.08);
     }
-    /* Embedded - 图表区, 表格容器 */
+
+    /* 内嵌卡片 (图表/表格容器) */
     .card-embedded {
-      background: #0d0d1b;
-      border-radius: 12px;
+      background: rgba(255,255,255,0.015);
+      border-radius: 14px;
       border: 1px solid rgba(255,255,255,0.04);
     }
-    /* Outline - 客房卡片, 状态卡 */
+
+    /* 轮廓卡片 (客房卡) */
     .card-outline {
       background: transparent;
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 12px;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      transition: all 0.3s ease;
     }
     .card-outline:hover {
       background: rgba(255,255,255,0.02);
-      border-color: rgba(255,255,255,0.15);
+      border-color: rgba(0,212,255,0.3);
+      transform: scale(1.02);
+      box-shadow: 0 4px 20px rgba(0,212,255,0.06);
     }
-    /* Interactive - 可展开行 */
+
+    /* 交互卡片 (可展开行) */
     .card-interactive {
       background: rgba(255,255,255,0.015);
       border: 1px solid transparent;
@@ -109,41 +148,39 @@
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .card-interactive:hover {
-      background: rgba(255,255,255,0.03);
-      border-color: rgba(255,255,255,0.06);
-    }
+    .card-interactive:hover { background: rgba(0,212,255,0.03); border-color: rgba(0,212,255,0.12); }
 
     /* ===== 导航 ===== */
-    .nav-bar {
-      background: rgba(9,9,15,0.75);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+    .glass-nav {
+      background: rgba(10,10,20,0.7);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       border-bottom: 1px solid rgba(255,255,255,0.05);
     }
 
-    /* ===== 状态徽章 ===== */
-    .badge-success { background: rgba(16,185,129,0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.15); }
-    .badge-info    { background: rgba(6,182,212,0.1); color: #22d3ee; border: 1px solid rgba(6,182,212,0.15); }
-    .badge-warning { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.15); }
-    .badge-danger  { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.15); }
-    .badge-neutral { background: rgba(255,255,255,0.04); color: #a1a1aa; border: 1px solid rgba(255,255,255,0.06); }
-
-    /* ===== 表格 ===== */
-    .data-table th {
-      background: rgba(255,255,255,0.015);
-      color: #71717a;
-      font-weight: 500;
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    /* ===== 渐变文字 ===== */
+    .text-gradient {
+      background: linear-gradient(135deg, #00d4ff 0%, #7c3aed 50%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .data-table td { border-bottom: 1px solid rgba(255,255,255,0.03); }
-    .data-table tr:hover td { background: rgba(255,255,255,0.015); }
 
     /* ===== 导航链接 ===== */
-    .nav-link { color: #71717a; transition: color 0.15s; position: relative; }
-    .nav-link:hover, .nav-link.active { color: #e4e4e7; }
+    .nav-link {
+      color: #9aa0a6;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active { color: #00d4ff; }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #7c3aed);
+      border-radius: 2px;
+    }
     .nav-link .badge-count {
       position: absolute; top: -2px; right: -14px;
       background: #ef4444; color: white; font-size: 10px;
@@ -152,53 +189,41 @@
       padding: 0 4px; font-weight: 600;
     }
 
-    /* ===== CSS 动画 ===== */
-    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes slide-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-    @keyframes skeleton-pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.6; } }
-    @keyframes grow-width { from { width: 0; } }
-    @keyframes toast-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes toast-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(40px); } }
-    @keyframes modal-in { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-    @keyframes ripple-effect { to { transform: scale(4); opacity: 0; } }
-    @keyframes dropdown-in { from { opacity: 0; transform: translateY(-8px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    /* ===== 进度条 ===== */
+    .progress-glow {
+      background: linear-gradient(90deg, #00d4ff, #7c3aed, #a855f7);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite;
+    }
 
-    .animate-fade-in { animation: fade-in 0.3s ease-out forwards; }
-    .animate-slide-up { animation: slide-up 0.35s ease-out forwards; }
-    .animate-breathe { animation: breathe 2s ease-in-out infinite; }
-    .animate-skeleton { animation: skeleton-pulse 1.5s ease-in-out infinite; }
-    .animate-toast-in { animation: toast-in 0.3s ease-out forwards; }
-    .animate-toast-out { animation: toast-out 0.25s ease-in forwards; }
-    .animate-modal-in { animation: modal-in 0.2s ease-out forwards; }
-    .animate-dropdown-in { animation: dropdown-in 0.15s ease-out forwards; }
+    /* ===== 状态徽章 ===== */
+    .badge-available { background: rgba(16,185,129,0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.2); }
+    .badge-occupied { background: rgba(0,212,255,0.12); color: #00d4ff; border: 1px solid rgba(0,212,255,0.2); }
+    .badge-cleaning { background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+    .badge-maintenance { background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+    .badge-neutral { background: rgba(255,255,255,0.04); color: #a1a1aa; border: 1px solid rgba(255,255,255,0.06); }
+    .badge-pending { background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+    .badge-cancelled { background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+
+    /* ===== 表格 ===== */
+    .data-table th {
+      background: rgba(255,255,255,0.02);
+      color: #9aa0a6;
+      font-weight: 500; font-size: 0.6875rem;
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .data-table td { border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .data-table tr:hover td { background: rgba(0,212,255,0.03); }
 
     /* ===== 骨架屏 ===== */
-    .skeleton { background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: skeleton-pulse 1.5s ease-in-out infinite; border-radius: 6px; }
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0.04) 75%);
+      background-size: 200% 100%; animation: skeleton-pulse 1.5s ease-in-out infinite; border-radius: 6px;
+    }
 
     /* ===== 波纹 ===== */
     .ripple-container { position: relative; overflow: hidden; }
     .ripple-effect { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.08); transform: scale(0); animation: ripple-effect 0.6s ease-out; pointer-events: none; }
-
-    /* ===== 工具提示 ===== */
-    .tooltip-trigger { position: relative; }
-    .tooltip-content {
-      position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
-      background: #1e1e2e; color: #e4e4e7; font-size: 12px; padding: 6px 10px;
-      border-radius: 6px; white-space: nowrap; pointer-events: none;
-      opacity: 0; transition: opacity 0.15s;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      z-index: 100;
-    }
-    .tooltip-trigger:hover .tooltip-content { opacity: 1; }
-
-    /* ===== 热力日历 ===== */
-    .heat-cell {
-      width: 14px; height: 14px; border-radius: 3px;
-      transition: transform 0.15s;
-    }
-    .heat-cell:hover { transform: scale(1.3); z-index: 1; }
 
     /* ===== 复选框 ===== */
     .custom-checkbox {
@@ -206,36 +231,143 @@
       border: 1.5px solid rgba(255,255,255,0.2);
       background: transparent; cursor: pointer;
       transition: all 0.15s; appearance: none;
-      display: flex; align-items: center; justify-content: center;
     }
-    .custom-checkbox:checked {
-      background: #06b6d4; border-color: #06b6d4;
+    .custom-checkbox:checked { background: #00d4ff; border-color: #00d4ff; }
+    .custom-checkbox:checked::after { content: ''; display: block; width: 5px; height: 8px; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 2px 0 0 4px; }
+
+    /* ===== 热力日历 ===== */
+    .heat-cell { width: 14px; height: 14px; border-radius: 3px; transition: transform 0.15s; }
+    .heat-cell:hover { transform: scale(1.3); z-index: 1; }
+
+    /* ===== 工具提示 ===== */
+    .tooltip-trigger { position: relative; }
+    .tooltip-trigger .tooltip-text {
+      position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+      background: #1e1e2e; color: #e4e4e7; font-size: 12px; padding: 6px 10px;
+      border-radius: 6px; white-space: nowrap; pointer-events: none;
+      opacity: 0; transition: opacity 0.15s;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4); z-index: 100;
     }
-    .custom-checkbox:checked::after {
-      content: ''; width: 5px; height: 8px;
-      border: solid white; border-width: 0 2px 2px 0;
-      transform: rotate(45deg); margin-top: -1px;
+    .tooltip-trigger:hover .tooltip-text { opacity: 1; }
+
+    .text-cyan { color: #00d4ff; }
+
+    /* ===== 扫描线效果 ===== */
+    .scanning {
+      position: relative;
+      overflow: hidden;
+    }
+    .scanning::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 212, 255, 0.3) 20%,
+        rgba(124, 58, 237, 0.3) 50%,
+        rgba(0, 212, 255, 0.3) 80%,
+        transparent 100%
+      );
+      animation: scan-line 4.5s linear infinite;
+      pointer-events: none;
+      z-index: 5;
+      filter: blur(1px);
     }
 
-    /* ===== 响应式辅助 ===== */
-    @media (max-width: 768px) {
-      .hide-mobile { display: none !important; }
+    /* ===== 3D Tilt 卡片 ===== */
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 255, 255, 0.06) 0%,
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.3s;
     }
+
+    /* ===== 3D 柱状图 Canvas 容器 ===== */
+    .canvas-3d-bars {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    /* ===== 页面切换 3D 过渡 ===== */
+    @keyframes page-slide-in {
+      from { opacity: 0; transform: translateX(24px) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .page-transition-enter {
+      animation: page-slide-in 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* ===== Card Flip 3D ===== */
+    .flip-card {
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      width: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-card-front {
+      position: relative;
+      z-index: 2;
+    }
+
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transform: rotateY(180deg);
+    }
+
+    @media (max-width: 768px) {
+      .flip-card { perspective: none; }
+      .flip-card.flipped .flip-card-inner { transform: none; }
+      .flip-card-back { display: none; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 768px) { .hide-mobile { display: none !important; } }
   </style>
 </head>
 <body>
+  <div class="orb-1"></div>
   <div class="orb-2"></div>
+  <canvas id="particle-canvas"></canvas>
   <div id="root"></div>
 
   <script type="text/babel">
-    const { useState, useEffect, useRef, useCallback, useMemo, createContext, useContext, createElement: h, Fragment } = React;
-
-    // ==================== 全局状态 Context ====================
-    const AppContext = createContext(null);
-    const useApp = () => useContext(AppContext);
+    const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
     // ==================== 内联 SVG 图标 ====================
-    const Icon = ({ name, size = 18, color = '#a1a1aa', strokeWidth = 1.5, className = '' }) => {
+    const Icon = ({ name, size = 18, color = '#9aa0a6', strokeWidth = 1.5, className = '' }) => {
       const paths = {
         Hotel: <><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/><path d="M6 10h12"/><path d="M12 6v8"/><path d="M8 14v4"/><path d="M16 14v4"/></>,
         Users: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>,
@@ -280,49 +412,489 @@
         Edit: <><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></>,
         MapPin: <><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>,
         Star: <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>,
+        Eye: <><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></>,
+        AlertTriangle: <><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></>,
       };
       return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth}
-          strokeLinecap="round" strokeLinejoin="round" className={className} style={{ flexShrink: 0 }}>
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color}
+          strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"
+          className={className} style={{ flexShrink: 0 }}>
           {paths[name] || <circle cx="12" cy="12" r="10"/>}
         </svg>
       );
     };
 
-    // ==================== 通用组件 ====================
+    // ==================== Canvas 粒子背景 (增强版) ====================
+    const ParticleBackground = () => {
+      const canvasRef = useRef(null);
+      const clickParticlesRef = useRef([]);
 
-    // 波纹按钮
-    const RippleButton = ({ children, onClick, className = '', ...props }) => {
-      const [ripples, setRipples] = useState([]);
-      const btnRef = useRef(null);
-      const addRipple = (e) => {
-        const rect = btnRef.current.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const size = Math.max(rect.width, rect.height);
-        setRipples(prev => [...prev, { x, y, size, id: Date.now() }]);
-        setTimeout(() => setRipples(prev => prev.slice(1)), 600);
-        onClick && onClick(e);
+      // 将 hex 颜色转为 rgba
+      const hexToRgba = (hex, alpha) => {
+        const r = parseInt(hex.slice(1,3), 16);
+        const g = parseInt(hex.slice(3,5), 16);
+        const b = parseInt(hex.slice(5,7), 16);
+        return `rgba(${r},${g},${b},${alpha})`;
       };
+
+      useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let animId, mouse = { x: -1000, y: -1000 };
+        const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+        resize(); window.addEventListener('resize', resize);
+
+        const colors = ['#00d4ff', '#7c3aed', '#a855f7', '#0ea5e9'];
+        const particles = Array.from({ length: 80 }, () => ({
+          x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+          r: Math.random() * 2 + 0.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          trail: [],
+        }));
+
+        const draw = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          particles.forEach((p, i) => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+            if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+
+            const dx = mouse.x - p.x, dy = mouse.y - p.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 150) { p.x += dx * 0.002; p.y += dy * 0.002; }
+
+            // 轨迹存储（最近3个位置）
+            p.trail.push({ x: p.x, y: p.y });
+            if (p.trail.length > 3) p.trail.shift();
+
+            // 绘制轨迹
+            p.trail.forEach((pos, idx) => {
+              const alpha = ((idx + 1) / p.trail.length) * 0.15;
+              const r = p.r * (0.5 + (idx + 1) / p.trail.length * 0.3);
+              ctx.beginPath(); ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
+              ctx.fillStyle = hexToRgba(p.color, alpha); ctx.fill();
+            });
+
+            // 绘制发光粒子
+            ctx.save();
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = p.color;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = hexToRgba(p.color, 0.7); ctx.fill();
+            ctx.restore();
+
+            // 近距连线
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const d = Math.sqrt((p.x - p2.x) ** 2 + (p.y - p2.y) ** 2);
+              if (d < 130) {
+                ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = `rgba(0, 212, 255, ${0.06 * (1 - d / 130)})`;
+                ctx.lineWidth = 0.5; ctx.stroke();
+              }
+            }
+          });
+
+          // 点击涟漪粒子
+          const cp = clickParticlesRef.current;
+          for (let i = cp.length - 1; i >= 0; i--) {
+            const p = cp[i];
+            p.x += p.vx; p.y += p.vy;
+            p.life -= 0.018;
+            p.r *= 0.985;
+            if (p.life <= 0) { cp.splice(i, 1); continue; }
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = hexToRgba(p.color, p.life); ctx.fill();
+          }
+
+          animId = requestAnimationFrame(draw);
+        };
+
+        const onMouse = e => { mouse.x = e.clientX; mouse.y = e.clientY; };
+        const onClick = (e) => {
+          for (let i = 0; i < 15; i++) {
+            const angle = (Math.PI * 2 * i) / 15;
+            const speed = Math.random() * 2 + 1;
+            clickParticlesRef.current.push({
+              x: e.clientX, y: e.clientY,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              r: Math.random() * 2.5 + 1,
+              life: 0.7 + Math.random() * 0.3,
+              color: colors[Math.floor(Math.random() * colors.length)],
+            });
+          }
+        };
+
+        window.addEventListener('mousemove', onMouse);
+        window.addEventListener('click', onClick);
+        draw();
+
+        return () => {
+          cancelAnimationFrame(animId);
+          window.removeEventListener('resize', resize);
+          window.removeEventListener('mousemove', onMouse);
+          window.removeEventListener('click', onClick);
+        };
+      }, []);
+
+      return <canvas ref={canvasRef} id="particle-canvas" />;
+    };
+
+    // ==================== 3D Tilt Hook ====================
+    const useTilt = (ref, options = {}) => {
+      const {
+        maxTilt = 12,
+        perspective = 1000,
+        scale = 1.03,
+        speed = 400,
+        glare = true,
+        disabledOnMobile = true,
+      } = options;
+
+      useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+
+        const isMobile = disabledOnMobile && window.matchMedia('(max-width: 768px)').matches;
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (isMobile || prefersReduced) return;
+
+        let glareEl = null;
+        if (glare) {
+          glareEl = document.createElement('div');
+          glareEl.className = 'tilt-glare';
+          el.style.position = el.style.position || 'relative';
+          el.style.overflow = 'hidden';
+          el.appendChild(glareEl);
+        }
+
+        const handleMouseMove = (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateY = ((x - centerX) / centerX) * maxTilt;
+          const rotateX = -((y - centerY) / centerY) * maxTilt;
+          el.style.transform = `perspective(${perspective}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(${scale}, ${scale}, ${scale})`;
+          el.style.transition = 'transform 0.05s linear';
+          if (glareEl) {
+            const glareX = (x / rect.width) * 100;
+            const glareY = (y / rect.height) * 100;
+            glareEl.style.setProperty('--glare-x', `${glareX}%`);
+            glareEl.style.setProperty('--glare-y', `${glareY}%`);
+            glareEl.style.opacity = '1';
+          }
+        };
+
+        const handleMouseLeave = () => {
+          el.style.transform = `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+          el.style.transition = `transform ${speed}ms cubic-bezier(0.4, 0, 0.2, 1)`;
+          if (glareEl) glareEl.style.opacity = '0';
+        };
+
+        el.addEventListener('mousemove', handleMouseMove);
+        el.addEventListener('mouseleave', handleMouseLeave);
+
+        return () => {
+          el.removeEventListener('mousemove', handleMouseMove);
+          el.removeEventListener('mouseleave', handleMouseLeave);
+          if (glareEl && el.contains(glareEl)) el.removeChild(glareEl);
+        };
+      }, [maxTilt, perspective, scale, speed, glare, disabledOnMobile]);
+    };
+
+    // ==================== 小型图表 ====================
+    // Canvas 动态波形 MiniChart
+    const MiniChart = ({ data, color, height = 40 }) => {
+      const canvasRef = useRef(null);
+      const animRef = useRef(null);
+
+      useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let phase = 0;
+        let running = true;
+
+        const draw = () => {
+          if (!running) return;
+          const rect = canvas.parentElement;
+          const width = rect ? rect.clientWidth : 100;
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          canvas.style.width = `${width}px`;
+          canvas.style.height = `${height}px`;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          const max = Math.max(...data), min = Math.min(...data), range = max - min || 1;
+          const step = width / (data.length - 1);
+          const padding = 4;
+
+          // 面积填充
+          ctx.beginPath();
+          ctx.moveTo(0, height);
+          data.forEach((v, i) => {
+            const normY = ((v - min) / range);
+            const waveOffset = Math.sin(i * 0.4 + phase) * 2;
+            const y = height - padding - (normY * (height - padding * 2)) + waveOffset;
+            if (i === 0) ctx.lineTo(0, y);
+            else ctx.lineTo(i * step, y);
+          });
+          ctx.lineTo(width, height);
+          ctx.closePath();
+
+          const grad = ctx.createLinearGradient(0, 0, 0, height);
+          grad.addColorStop(0, color + '40');
+          grad.addColorStop(1, 'transparent');
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // 线条
+          ctx.beginPath();
+          data.forEach((v, i) => {
+            const normY = ((v - min) / range);
+            const waveOffset = Math.sin(i * 0.4 + phase) * 2;
+            const y = height - padding - (normY * (height - padding * 2)) + waveOffset;
+            if (i === 0) ctx.moveTo(0, y);
+            else ctx.lineTo(i * step, y);
+          });
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.5;
+          ctx.lineJoin = 'round';
+          ctx.shadowBlur = 4;
+          ctx.shadowColor = color;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          phase += 0.04;
+          animRef.current = requestAnimationFrame(draw);
+        };
+
+        draw();
+
+        return () => {
+          running = false;
+          if (animRef.current) cancelAnimationFrame(animRef.current);
+        };
+      }, [data, color, height]);
+
+      return <canvas ref={canvasRef} style={{ width: '100%', height }} />;
+    };
+
+    const DonutChart = ({ percentage, color, size = 80, strokeWidth = 6 }) => {
+      const r = (size - strokeWidth) / 2, c = size / 2;
+      const circ = 2 * Math.PI * r;
+      const offset = circ - (percentage / 100) * circ;
       return (
-        <button ref={btnRef} onClick={addRipple} className={`ripple-container ${className}`} {...props}>
-          {children}
-          {ripples.map(r => (
-            <span key={r.id} className="ripple-effect" style={{ left: r.x - r.size/2, top: r.y - r.size/2, width: r.size, height: r.size }}/>
-          ))}
-        </button>
+        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+          <circle cx={c} cy={c} r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={strokeWidth}/>
+          <circle cx={c} cy={c} r={r} fill="none" stroke={color} strokeWidth={strokeWidth}
+            strokeDasharray={circ} strokeDashoffset={offset} strokeLinecap="round"
+            transform={`rotate(-90 ${c} ${c})`}
+            style={{ transition: 'stroke-dashoffset 1s ease-out' }}/>
+          <text x={c} y={c + 1} textAnchor="middle" dominantBaseline="middle" fill="#e8eaed" fontSize="13" fontWeight="600">{percentage}%</text>
+        </svg>
       );
     };
 
-    // Tooltip
-    const Tooltip = ({ text, children }) => (
-      <div className="tooltip-trigger" style={{ display: 'inline-flex' }}>
-        {children}
-        <div className="tooltip-content">{text}</div>
-      </div>
+    // Canvas 3D 柱状图 — 真3D渲染，顶面+正面+侧面
+    const Canvas3DBars = ({ data, colors, height = 150, showLabels = false }) => {
+      const canvasRef = useRef(null);
+      const animRef = useRef(null);
+
+      useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.parentElement;
+        const width = rect ? rect.clientWidth : 400;
+        const isoAngle = 0.45; // 等距角度
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        const count = data.length;
+        const maxVal = Math.max(...data, 1);
+        const barW = Math.max((width / count) * 0.55, 6);
+        const gap = width / count;
+        const depth = barW * 0.5;
+        const baseY = height - 10;
+        const barMaxH = height - 30;
+
+        // 动画进度
+        let progress = 0;
+        const targetProgress = 1;
+        const startTime = performance.now();
+        const duration = 800;
+
+        const lighten = (hex, pct) => {
+          const num = parseInt(hex.replace('#', ''), 16);
+          const r = Math.min(255, (num >> 16) + pct);
+          const g = Math.min(255, ((num >> 8) & 0xff) + pct);
+          const b = Math.min(255, (num & 0xff) + pct);
+          return `rgb(${r},${g},${b})`;
+        };
+
+        const darken = (hex, pct) => {
+          const num = parseInt(hex.replace('#', ''), 16);
+          const r = Math.max(0, (num >> 16) - pct);
+          const g = Math.max(0, ((num >> 8) & 0xff) - pct);
+          const b = Math.max(0, (num & 0xff) - pct);
+          return `rgb(${r},${g},${b})`;
+        };
+
+        const draw = () => {
+          const elapsed = performance.now() - startTime;
+          progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3); // ease-out
+
+          ctx.clearRect(0, 0, width, height);
+
+          data.forEach((val, i) => {
+            const barH = Math.max((val / maxVal) * barMaxH * eased, 2);
+            const cx = gap * i + gap / 2;
+            const x = cx - barW / 2;
+            const topY = baseY - barH;
+            const color = colors ? colors[i % colors.length] : '#00d4ff';
+
+            // 右侧面 (暗面)
+            ctx.beginPath();
+            ctx.moveTo(x + barW, topY);
+            ctx.lineTo(x + barW + depth, topY - depth * isoAngle);
+            ctx.lineTo(x + barW + depth, baseY - depth * isoAngle);
+            ctx.lineTo(x + barW, baseY);
+            ctx.closePath();
+            ctx.fillStyle = darken(color, 60);
+            ctx.fill();
+
+            // 正面
+            ctx.fillStyle = color;
+            ctx.fillRect(x, topY, barW, barH);
+
+            // 顶面 (亮面)
+            ctx.beginPath();
+            ctx.moveTo(x, topY);
+            ctx.lineTo(x + depth, topY - depth * isoAngle);
+            ctx.lineTo(x + barW + depth, topY - depth * isoAngle);
+            ctx.lineTo(x + barW, topY);
+            ctx.closePath();
+            ctx.fillStyle = lighten(color, 80);
+            ctx.fill();
+
+            // 顶面边框线
+            ctx.strokeStyle = lighten(color, 120);
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+
+            // 正面发光边框
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = 0.5;
+            ctx.strokeRect(x, topY, barW, barH);
+          });
+
+          if (progress < 1) {
+            animRef.current = requestAnimationFrame(draw);
+          }
+        };
+
+        animRef.current = requestAnimationFrame(draw);
+
+        return () => {
+          if (animRef.current) cancelAnimationFrame(animRef.current);
+        };
+      }, [data, colors, height]);
+
+      return <canvas ref={canvasRef} className="canvas-3d-bars" />;
+    };
+
+    // 数字滚动
+    // 粒子爆发 Hook
+    const useParticleBurst = () => {
+      const burst = useCallback((targetElement, color = '#00d4ff') => {
+        if (!targetElement) return;
+        const rect = targetElement.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        for (let i = 0; i < 12; i++) {
+          const particle = document.createElement('div');
+          const angle = (Math.PI * 2 * i) / 12;
+          const distance = 25 + Math.random() * 35;
+
+          Object.assign(particle.style, {
+            position: 'fixed',
+            left: `${cx}px`,
+            top: `${cy}px`,
+            width: '4px',
+            height: '4px',
+            borderRadius: '50%',
+            background: color,
+            pointerEvents: 'none',
+            zIndex: '999',
+            transition: `all ${0.5 + Math.random() * 0.4}s ease-out`,
+          });
+
+          document.body.appendChild(particle);
+
+          requestAnimationFrame(() => {
+            particle.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`;
+            particle.style.opacity = '0';
+          });
+
+          setTimeout(() => {
+            if (document.body.contains(particle)) document.body.removeChild(particle);
+          }, 1100);
+        }
+      }, []);
+
+      return burst;
+    };
+
+    const AnimatedNumber = ({ value, duration = 800 }) => {
+      const [display, setDisplay] = useState(0);
+      const displayRef = useRef(null);
+      const burst = useParticleBurst();
+      const num = parseFloat(String(value).replace(/[^0-9.]/g, ''));
+      const prevNum = useRef(0);
+
+      useEffect(() => {
+        if (isNaN(num)) { setDisplay(value); return; }
+        if (num !== prevNum.current && prevNum.current !== 0) {
+          burst(displayRef.current, num > prevNum.current ? '#00d4ff' : '#7c3aed');
+        }
+        prevNum.current = num;
+        const start = performance.now();
+        const animate = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const ease = 1 - Math.pow(1 - p, 3);
+          setDisplay(Math.floor(num * ease));
+          if (p < 1) requestAnimationFrame(animate);
+        };
+        requestAnimationFrame(animate);
+      }, [num, duration, burst]);
+      if (isNaN(num)) return String(value);
+      const formatted = String(value).includes('¥') ? `¥ ${display.toLocaleString()}` : String(value).replace(/[\d,.]+/, display.toLocaleString());
+      return <span ref={displayRef}>{formatted}</span>;
+    };
+
+    // ==================== 骨架屏 ====================
+    const Skeleton = ({ w, h = 16, style }) => (
+      <div className="skeleton" style={{ width: w, height: h, ...style }}/>
     );
 
-    // Toast 通知系统
+    // ==================== Toast 通知系统 ====================
     let toastId = 0;
     const ToastContainer = () => {
       const [toasts, setToasts] = useState([]);
@@ -334,68 +906,69 @@
           setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 2800);
         };
       }, []);
-      const colors = { info: '#06b6d4', success: '#10b981', warning: '#f59e0b', error: '#ef4444' };
+      const typeCls = { success: 'rgba(16,185,129,0.15)', error: 'rgba(239,68,68,0.15)', warning: 'rgba(251,191,36,0.15)', info: 'rgba(0,212,255,0.15)' };
+      const typeIcon = { success: 'Check', error: 'AlertTriangle', warning: 'AlertCircle', info: 'Bell' };
+      const typeColor = { success: '#34d399', error: '#f87171', warning: '#fbbf24', info: '#22d3ee' };
       return (
-        <div style={{ position: 'fixed', top: 20, right: 20, zIndex: 1000, display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div style={{ position:'fixed', top:80, right:20, zIndex:1000, display:'flex', flexDirection:'column', gap:8, pointerEvents:'none' }}>
           {toasts.map(t => (
             <div key={t.id} className={t.leaving ? 'animate-toast-out' : 'animate-toast-in'}
-              style={{ background: '#1e1e2e', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10, padding: '12px 18px',
-                display: 'flex', alignItems: 'center', gap: 10, boxShadow: '0 8px 24px rgba(0,0,0,0.4)', fontSize: 13 }}>
-              <div style={{ width: 8, height: 8, borderRadius: '50%', background: colors[t.type], flexShrink: 0 }}/>
-              {t.msg}
+              style={{ background: typeCls[t.type] || typeCls.info, border: `1px solid ${typeColor[t.type]}20`,
+                borderRadius: 10, padding: '10px 16px', display:'flex', alignItems:'center', gap:8,
+                backdropFilter:'blur(12px)', WebkitBackdropFilter:'blur(12px)', maxWidth: 320, pointerEvents:'auto' }}>
+              <Icon name={typeIcon[t.type]} size={16} color={typeColor[t.type]}/>
+              <span style={{ fontSize:13, color:'#e4e4e7' }}>{t.msg}</span>
             </div>
           ))}
         </div>
       );
     };
 
-    // Modal
+    // ==================== Modal 弹窗 ====================
     const Modal = ({ open, onClose, title, children, width = 480 }) => {
       if (!open) return null;
       return (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 500, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-          onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)' }}/>
-          <div className="animate-modal-in" style={{ position: 'relative', background: '#13132a', border: '1px solid rgba(255,255,255,0.08)',
-            borderRadius: 16, width, maxWidth: '95vw', maxHeight: '85vh', overflow: 'auto',
-            boxShadow: '0 24px 64px rgba(0,0,0,0.5)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-              <h3 style={{ fontWeight: 600, fontSize: 16 }}>{title}</h3>
-              <button onClick={onClose} style={{ padding: 4, borderRadius: 6, background: 'none', border: 'none', cursor: 'pointer' }}>
-                <Icon name="X" size={18} color="#71717a"/>
+        <div style={{ position:'fixed', inset:0, zIndex:200, display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}
+          onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+          <div style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.6)', backdropFilter:'blur(4px)' }}/>
+          <div className="animate-modal-in" style={{ position:'relative', background:'#12122a', border:'1px solid rgba(255,255,255,0.06)', borderRadius:16, width: '100%', maxWidth: width, maxHeight:'90vh', overflow:'auto', boxShadow:'0 24px 48px rgba(0,0,0,0.5)' }}>
+            <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'16px 20px', borderBottom:'1px solid rgba(255,255,255,0.04)' }}>
+              <h3 style={{ fontWeight:600, fontSize:15 }}>{title}</h3>
+              <button onClick={onClose} style={{ background:'none', border:'none', cursor:'pointer', padding:4, borderRadius:6 }}
+                onMouseEnter={e => e.target.style.background = 'rgba(255,255,255,0.04)'}
+                onMouseLeave={e => e.target.style.background = 'none'}>
+                <Icon name="X" size={16} color="#71717a"/>
               </button>
             </div>
-            <div style={{ padding: 24 }}>{children}</div>
+            <div style={{ padding:20 }}>{children}</div>
           </div>
         </div>
       );
     };
 
-    // Dropdown Menu
+    // ==================== Dropdown 下拉菜单 ====================
     const Dropdown = ({ trigger, items }) => {
-      const [open, setOpen] = useState(false);
-      const ref = useRef(null);
+      const [open, setOpen] = useState(false), ref = useRef(null);
       useEffect(() => {
-        if (!open) return;
-        const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+        const handler = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
         document.addEventListener('mousedown', handler);
         return () => document.removeEventListener('mousedown', handler);
-      }, [open]);
+      }, []);
       return (
-        <div ref={ref} style={{ position: 'relative' }}>
-          <div onClick={() => setOpen(!open)} style={{ cursor: 'pointer' }}>{trigger}</div>
+        <div ref={ref} style={{ position:'relative' }}>
+          <div onClick={() => setOpen(!open)} style={{ cursor:'pointer' }}>{trigger}</div>
           {open && (
-            <div className="animate-dropdown-in" style={{ position: 'absolute', right: 0, top: 'calc(100% + 8px)',
-              background: '#1a1a2e', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12,
-              minWidth: 180, boxShadow: '0 12px 32px rgba(0,0,0,0.4)', overflow: 'hidden', zIndex: 200 }}>
+            <div className="animate-dropdown-in" style={{ position:'absolute', right:0, top:'calc(100% + 6px)', zIndex:150,
+              background:'#1a1a2e', border:'1px solid rgba(255,255,255,0.08)', borderRadius:12,
+              minWidth:160, boxShadow:'0 12px 32px rgba(0,0,0,0.5)', overflow:'hidden' }}>
               {items.map((item, i) => (
-                <button key={i} onClick={() => { item.onClick(); setOpen(false); }}
-                  style={{ width: '100%', textAlign: 'left', padding: '10px 16px', background: 'none', border: 'none',
-                    color: item.danger ? '#f87171' : '#d4d4d8', fontSize: 13, cursor: 'pointer',
-                    display: 'flex', alignItems: 'center', gap: 10 }}
+                <button key={i} onClick={() => { setOpen(false); item.onClick?.(); }}
+                  style={{ width:'100%', textAlign:'left', padding:'10px 16px', background:'none', border:'none',
+                    color: item.danger ? '#fca5a5' : '#d4d4d8', fontSize:13, cursor:'pointer',
+                    display:'flex', alignItems:'center', gap:10, borderBottom: i < items.length - 1 ? '1px solid rgba(255,255,255,0.03)' : 'none' }}
                   onMouseEnter={e => e.target.style.background = 'rgba(255,255,255,0.04)'}
                   onMouseLeave={e => e.target.style.background = 'none'}>
-                  {item.icon && <Icon name={item.icon} size={15} color={item.danger ? '#f87171' : '#a1a1aa'}/>}
+                  {item.icon && <Icon name={item.icon} size={14} color={item.danger ? '#fca5a5' : '#a1a1aa'}/>}
                   {item.label}
                 </button>
               ))}
@@ -405,97 +978,26 @@
       );
     };
 
-    // 统计数字滚动
-    const AnimatedNumber = ({ value, duration = 800 }) => {
-      const [display, setDisplay] = useState(0);
-      const prevRef = useRef(0);
-      useEffect(() => {
-        const start = prevRef.current;
-        const end = typeof value === 'string' ? parseFloat(value.replace(/[^0-9.]/g, '')) : value;
-        if (isNaN(end)) { setDisplay(value); return; }
-        const startTime = Date.now();
-        const tick = () => {
-          const elapsed = Date.now() - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setDisplay(Math.round(start + (end - start) * eased));
-          if (progress < 1) requestAnimationFrame(tick);
-        };
-        tick();
-        prevRef.current = end;
-      }, [value, duration]);
-      if (isNaN(display)) return value;
-      return typeof value === 'string' && value.startsWith('¥') ? `¥ ${display.toLocaleString()}` : String(display);
-    };
-
-    // 骨架屏
-    const SkeletonBlock = ({ width = '100%', height = 16, style = {} }) => (
-      <div className="skeleton" style={{ width, height, ...style }}/>
-    );
-
-    // ==================== 图表组件 ====================
-    const MiniChart = ({ data, color, height = 40 }) => {
-      const max = Math.max(...data), min = Math.min(...data), range = max - min || 1;
-      const points = data.map((v, i) => `${(i/(data.length-1))*100},${100-((v-min)/range)*100}`).join(' ');
+    // ==================== 统计卡片 (增强版) ====================
+    const StatCard = ({ title, value, change, isPositive, icon, color, chartData, delay = 0 }) => {
+      const tiltRef = useRef(null);
+      useTilt(tiltRef, { maxTilt: 8, scale: 1.02 });
       return (
-        <svg width="100%" height={height} viewBox="0 0 100 100" preserveAspectRatio="none" style={{ width: '100%' }}>
-          <defs>
-            <linearGradient id={`g-${color.replace('#','')}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={color} stopOpacity="0.2"/>
-              <stop offset="100%" stopColor={color} stopOpacity="0"/>
-            </linearGradient>
-          </defs>
-          <polygon points={`0,100 ${points} 100,100`} fill={`url(#g-${color.replace('#','')})`}/>
-          <polyline points={points} fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
-        </svg>
-      );
-    };
-
-    const DonutChart = ({ percentage, color, size = 70, strokeWidth = 5 }) => {
-      const r = (size - strokeWidth) / 2, c = size / 2;
-      const circumference = 2 * Math.PI * r;
-      const offset = circumference - (percentage / 100) * circumference;
-      return (
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-          <circle cx={c} cy={c} r={r} fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth={strokeWidth}/>
-          <circle cx={c} cy={c} r={r} fill="none" stroke={color} strokeWidth={strokeWidth}
-            strokeDasharray={circumference} strokeDashoffset={offset} strokeLinecap="round"
-            transform={`rotate(-90 ${c} ${c})`} style={{ transition: 'stroke-dashoffset 1.2s ease-out' }}/>
-          <text x={c} y={c+1} textAnchor="middle" dominantBaseline="middle" fill="#e4e4e7" fontSize="11" fontWeight="600">{percentage}%</text>
-        </svg>
-      );
-    };
-
-    // ==================== 统计卡片 ====================
-    const StatCard = ({ title, value, subtitle, change, isPositive, icon, color, chartData, delay = 0, onClick }) => {
-      const [visible, setVisible] = useState(false);
-      useEffect(() => { const t = setTimeout(() => setVisible(true), delay); return () => clearTimeout(t); }, [delay]);
-      return (
-        <div className={`card-raised p-5 cursor-pointer ${visible ? 'animate-slide-up' : ''}`}
-          style={{ opacity: visible ? 1 : 0 }} onClick={onClick}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div style={{ width: 38, height: 38, borderRadius: 10, background: `${color}18`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div ref={tiltRef} className={`glass-card p-4 animate-fade-in-up cursor-pointer`} style={{ animationDelay: `${delay}ms`, opacity: 0 }}>
+          <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', marginBottom: 10 }}>
+            <div style={{ display:'flex', alignItems:'center', gap: 8 }}>
+              <div style={{ padding: 8, borderRadius: 8, background: `${color}15` }}>
                 <Icon name={icon} size={18} color={color}/>
               </div>
-              <div>
-                <div style={{ fontSize: 13, color: '#71717a', fontWeight: 500 }}>{title}</div>
-                {subtitle && <div style={{ fontSize: 11, color: '#52525b', marginTop: 1 }}>{subtitle}</div>}
-              </div>
+              <span style={{ fontSize: 11, color: '#9aa0a6', fontWeight: 500 }}>{title}</span>
             </div>
-            {change && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 3, fontSize: 12, fontWeight: 600,
-                color: isPositive ? '#34d399' : '#f87171', background: isPositive ? 'rgba(16,185,129,0.08)' : 'rgba(239,68,68,0.08)',
-                padding: '3px 8px', borderRadius: 6 }}>
-                <Icon name={isPositive ? 'ArrowUpRight' : 'ArrowDownRight'} size={11} color={isPositive ? '#34d399' : '#f87171'}/>
-                {change}
-              </div>
-            )}
+            <div style={{ display:'flex', alignItems:'center', gap: 2, fontSize: 11, fontWeight: 500, color: isPositive ? '#34d399' : '#f87171' }}>
+              {isPositive ? <Icon name="ArrowUpRight" size={12} color="#34d399"/> : <Icon name="ArrowDownRight" size={12} color="#f87171"/>}
+              {change}
+            </div>
           </div>
-          <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.02em', marginBottom: chartData ? 10 : 0, fontVariantNumeric: 'tabular-nums' }}>
-            <AnimatedNumber value={value}/>
-          </div>
-          {chartData && <MiniChart data={chartData} color={color}/>}
+          <div style={{ fontSize: 24, fontWeight: 700, marginBottom: 8, letterSpacing: '-0.02em' }}><AnimatedNumber value={value}/></div>
+          {chartData && <MiniChart data={chartData} color={color} height={36}/>}
         </div>
       );
     };
@@ -503,83 +1005,60 @@
     // ==================== 导航栏 ====================
     const Navbar = ({ activeTab, onTabChange }) => {
       const [scrolled, setScrolled] = useState(false);
-      const [mobileOpen, setMobileOpen] = useState(false);
-      const [userMenuOpen, setUserMenuOpen] = useState(false);
-
       useEffect(() => {
-        const h = () => setScrolled(window.scrollY > 20);
-        window.addEventListener('scroll', h);
-        return () => window.removeEventListener('scroll', h);
+        const fn = () => setScrolled(window.scrollY > 20);
+        window.addEventListener('scroll', fn);
+        return () => window.removeEventListener('scroll', fn);
       }, []);
-
       const tabs = [
-        { id: 'dashboard', label: '运营总览' },
-        { id: 'rooms', label: '客房管理' },
-        { id: 'bookings', label: '预订管理', badge: 3 },
-        { id: 'guests', label: '客户管理' },
-        { id: 'analytics', label: '数据分析' },
+        { id: 'dashboard', label: '运营总览', icon: 'Home' },
+        { id: 'rooms', label: '客房管理', icon: 'Hotel' },
+        { id: 'bookings', label: '预订管理', icon: 'CalendarCheck', badge: 3 },
+        { id: 'guests', label: '客户管理', icon: 'Users' },
+        { id: 'analytics', label: '数据分析', icon: 'BarChart3' },
       ];
 
       return (
-        <nav className={`nav-bar fixed top-0 left-0 right-0 z-50 transition-shadow ${scrolled ? 'shadow-lg shadow-black/30' : ''}`}>
-          <div style={{ maxWidth: 1400, margin: '0 auto', padding: '0 24px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 60 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 32, height: 32, borderRadius: 8, background: '#06b6d4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Icon name="Hotel" size={17} color="white"/>
+        <nav className={`glass-nav fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled ? 'shadow-lg shadow-black/20' : ''}`}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', height: 56 }}>
+              <div style={{ display:'flex', alignItems:'center', gap: 24 }}>
+                <div style={{ display:'flex', alignItems:'center', gap: 8 }}>
+                  <div style={{ width:32, height:32, borderRadius:8, display:'flex', alignItems:'center', justifyContent:'center', background:'linear-gradient(135deg, #00d4ff, #7c3aed)' }}>
+                    <Icon name="Hotel" size={18} color="white"/>
                   </div>
-                  <span style={{ fontWeight: 700, fontSize: 17, letterSpacing: '-0.02em', color: '#e4e4e7' }}>星海智店</span>
+                  <span style={{ fontWeight:700, fontSize: 16, letterSpacing: '-0.02em' }}>
+                    <span className="text-gradient">星海智店</span>
+                  </span>
                 </div>
-                <div className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                <div className="hide-mobile" style={{ display:'flex', alignItems:'center', gap: 2 }}>
                   {tabs.map(t => (
                     <button key={t.id} onClick={() => onTabChange(t.id)}
                       className={`nav-link ${activeTab === t.id ? 'active' : ''}`}
-                      style={{ padding: '7px 14px', borderRadius: 8, fontSize: 13, fontWeight: 500, background: 'none', border: 'none', cursor: 'pointer' }}>
+                      style={{ padding: '8px 14px', borderRadius: 8, fontSize: 13, fontWeight: 500, background: activeTab === t.id ? 'rgba(0,212,255,0.05)' : 'transparent', border: 'none', cursor:'pointer' }}>
                       {t.label}
                       {t.badge && <span className="badge-count">{t.badge}</span>}
                     </button>
                   ))}
                 </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <button style={{ padding: 6, borderRadius: 8, background: 'none', border: 'none', cursor: 'pointer', position: 'relative' }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'none'}>
-                  <Icon name="Bell" size={17} color="#a1a1aa"/>
-                  <span style={{ position: 'absolute', top: 5, right: 5, width: 7, height: 7, borderRadius: '50%', background: '#ef4444' }} className="animate-breathe"/>
-                </button>
-                <button style={{ padding: 6, borderRadius: 8, background: 'none', border: 'none', cursor: 'pointer' }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'none'}>
-                  <Icon name="Search" size={17} color="#a1a1aa"/>
-                </button>
-                <div style={{ width: 1, height: 24, background: 'rgba(255,255,255,0.06)', margin: '0 4px' }}/>
-                <Dropdown
-                  trigger={
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', padding: '4px 8px', borderRadius: 8 }}
-                      onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}
-                      onMouseLeave={e => e.currentTarget.style.background = 'none'}>
-                      <div style={{ width: 30, height: 30, borderRadius: '50%', background: '#06b6d4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 600, color: 'white' }}>李</div>
-                      <div className="hide-mobile">
-                        <div style={{ fontSize: 13, fontWeight: 500, color: '#d4d4d8' }}>李经理</div>
-                        <div style={{ fontSize: 11, color: '#52525b' }}>超级管理员</div>
-                      </div>
-                      <Icon name="ChevronDown" size={13} color="#71717a"/>
+              <div style={{ display:'flex', alignItems:'center', gap: 8 }}>
+                <Dropdown trigger={
+                  <div style={{ display:'flex', alignItems:'center', gap: 8, padding:'6px 10px', borderRadius: 10, cursor:'pointer', transition:'background 0.15s' }}
+                    onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; }}>
+                    <div style={{ width: 30, height: 30, borderRadius: '50%', display:'flex', alignItems:'center', justifyContent:'center', fontSize: 12, fontWeight: 600, color:'white', background:'linear-gradient(135deg, #00d4ff, #7c3aed)' }}>李</div>
+                    <div className="hide-mobile">
+                      <div style={{ fontSize: 13, fontWeight: 500, color: '#e4e4e7' }}>李经理</div>
+                      <div style={{ fontSize: 11, color: '#71717a' }}>超级管理员</div>
                     </div>
-                  }
-                  items={[
-                    { label: '个人信息', icon: 'User', onClick: () => window._addToast('个人信息功能开发中', 'info') },
-                    { label: '系统设置', icon: 'Settings', onClick: () => window._addToast('设置已保存', 'success') },
-                    { label: '退出登录', icon: 'LogOut', onClick: () => window._addToast('已退出登录', 'info'), danger: true },
-                  ]}
-                />
-                <button className="hide-mobile" style={{ display: 'none', padding: 6, borderRadius: 8, background: 'none', border: 'none', cursor: 'pointer' }}
-                  onClick={() => setMobileOpen(!mobileOpen)}
-                  onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'none'}>
-                  <Icon name={mobileOpen ? 'X' : 'Menu'} size={18} color="#a1a1aa"/>
-                </button>
+                    <Icon name="ChevronDown" size={12} color="#71717a"/>
+                  </div>
+                } items={[
+                  { label: '个人信息', icon: 'User', onClick: () => window._addToast?.('个人信息功能开发中', 'info') },
+                  { label: '系统设置', icon: 'Settings', onClick: () => window._addToast?.('设置已保存', 'success') },
+                  { label: '退出登录', icon: 'LogOut', onClick: () => window._addToast?.('已退出登录', 'info'), danger: true },
+                ]}/>
               </div>
             </div>
           </div>
@@ -587,224 +1066,135 @@
       );
     };
 
-    // ==================== 运营总览 ====================
+    // ==================== 运营总览 (增强版) ====================
     const Dashboard = () => {
-      const [loaded, setLoaded] = useState(false);
-      useEffect(() => { const t = setTimeout(() => setLoaded(true), 400); return () => clearTimeout(t); }, []);
-
       const occupancyData = [30,42,38,55,48,62,50,68,72,65,78,82,75,88,85,92,80,87,95,90,93,88,85,78];
       const revenueData = [45,52,48,60,55,70,65,78,72,85,80,90,82,95,88,92,85,98,90,95,88,82,78,72];
-      const bookingsData = [20,25,22,30,28,35,32,40,38,42,45,48,42,50,55,52,48,55,60,58,55,50,48,42];
-
+      const bookingsData24 = [20,25,22,30,28,35,32,40,38,42,45,48,42,50,55,52,48,55,60,58,55,50,48,42];
       const recentBookings = [
-        { guest: '张三丰', room: '8801', type: '总统套房', checkIn: '2026-07-02', checkOut: '2026-07-05', nights: 3, status: '已入住', amount: 38400, phone: '138****8888' },
-        { guest: '李思思', room: '6605', type: '豪华大床房', checkIn: '2026-07-03', checkOut: '2026-07-04', nights: 1, status: '已预订', amount: 1680, phone: '139****6666' },
-        { guest: '王大明', room: '5512', type: '商务双床房', checkIn: '2026-07-01', checkOut: '2026-07-03', nights: 2, status: '已入住', amount: 2400, phone: '137****9999' },
-        { guest: '赵小丽', room: '7708', type: '行政套房', checkIn: '2026-07-02', checkOut: '2026-07-06', nights: 4, status: '已入住', amount: 22400, phone: '136****7777' },
-        { guest: '陈志远', room: '4402', type: '标准大床房', checkIn: '2026-07-04', checkOut: '2026-07-05', nights: 1, status: '待确认', amount: 880, phone: '135****5555' },
+        { guest:'张三丰', phone:'138****8888', room:'8801', type:'总统套房', checkIn:'2026-07-02', checkOut:'2026-07-05', amount:38400, status:'已入住' },
+        { guest:'李思思', phone:'139****6666', room:'6605', type:'豪华大床房', checkIn:'2026-07-03', checkOut:'2026-07-04', amount:1680, status:'已预订' },
+        { guest:'王大明', phone:'137****9999', room:'5512', type:'商务双床房', checkIn:'2026-07-01', checkOut:'2026-07-03', amount:4800, status:'已入住' },
+        { guest:'赵小丽', phone:'136****7777', room:'7708', type:'行政套房', checkIn:'2026-07-02', checkOut:'2026-07-06', amount:22400, status:'已入住' },
+        { guest:'陈志远', phone:'135****5555', room:'4402', type:'标准大床房', checkIn:'2026-07-04', checkOut:'2026-07-05', amount:880, status:'待确认' },
       ];
-
-      const timeSlots = [
-        { time: '06:00', checkIns: 2, checkOuts: 0 }, { time: '08:00', checkIns: 5, checkOuts: 3 },
-        { time: '10:00', checkIns: 8, checkOuts: 6 }, { time: '12:00', checkIns: 12, checkOuts: 15 },
-        { time: '14:00', checkIns: 18, checkOuts: 8 }, { time: '16:00', checkIns: 6, checkOuts: 4 },
-        { time: '18:00', checkIns: 4, checkOuts: 2 }, { time: '20:00', checkIns: 3, checkOuts: 1 },
-      ];
-      const maxSlotVal = Math.max(...timeSlots.map(t => Math.max(t.checkIns, t.checkOuts)));
-
-      const statusStyle = (s) => {
-        switch(s) {
-          case '已入住': return 'badge-info';
-          case '已预订': return 'badge-success';
-          case '待确认': return 'badge-warning';
-          default: return 'badge-neutral';
-        }
-      };
-
-      if (!loaded) {
-        return (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16 }}>
-              {[1,2,3,4].map(i => <div key={i} className="card-raised p-5"><SkeletonBlock height={20}/><SkeletonBlock height={32} style={{marginTop:12}}/></div>)}
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16 }}>
-              <div className="card-embedded p-5"><SkeletonBlock height={160}/></div>
-              <div className="card-embedded p-5"><SkeletonBlock height={160}/></div>
-            </div>
-          </div>
-        );
-      }
+      const st = s => s === '已入住' ? 'badge-occupied' : s === '已预订' ? 'badge-available' : s === '待确认' ? 'badge-cleaning' : '';
 
       return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-          {/* KPI 卡片 */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
-            <StatCard title="今日营收" value="¥ 48,520" subtitle="较昨日 +12.5%" change="+12.5%" isPositive={true}
-              icon="DollarSign" color="#06b6d4" chartData={revenueData} delay={0}
-              onClick={() => window._addToast('营收详情页面开发中', 'info')}/>
-            <StatCard title="入住率" value="92.8%" subtitle="较昨日 +3.2%" change="+3.2%" isPositive={true}
-              icon="TrendingUp" color="#10b981" chartData={occupancyData} delay={60}/>
-            <StatCard title="今日预订" value="28" subtitle="较昨日 +8 单" change="+8.1%" isPositive={true}
-              icon="CalendarCheck" color="#8b5cf6" chartData={bookingsData} delay={120}/>
-            <StatCard title="当前入住" value="186" subtitle="可用客房 32 间" change="-2.4%" isPositive={false}
-              icon="BedDouble" color="#f59e0b" delay={180}/>
+        <div style={{ display:'flex', flexDirection:'column', gap: 20 }}>
+          {/* Stat Cards */}
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}>
+            <StatCard title="今日营收" value="¥ 48,520" change="+12.5%" isPositive={true} icon="DollarSign" color="#00d4ff" chartData={revenueData} delay={50}/>
+            <StatCard title="今日入住率" value="92.8%" change="+3.2%" isPositive={true} icon="TrendingUp" color="#10b981" chartData={occupancyData} delay={100}/>
+            <StatCard title="今日预订" value="28 单" change="+8.1%" isPositive={true} icon="CalendarCheck" color="#7c3aed" chartData={bookingsData24} delay={150}/>
+            <StatCard title="当前入住" value="186 间" change="-2.4%" isPositive={false} icon="BedDouble" color="#f59e0b" delay={200}/>
           </div>
 
-          {/* 图表 + 时间轴 + 环形图 */}
-          <div style={{ display: 'grid', gridTemplateColumns: '5fr 3fr 2fr', gap: 16 }}>
-            {/* 营收柱状图 */}
-            <div className="card-embedded p-5 animate-slide-up">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+          {/* 营收趋势 + 房态分布 */}
+          <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr', gap: 14 }}>
+            <div className="glass-card p-5 animate-fade-in-up scanning" style={{ animationDelay:'0.25s', opacity:0 }}>
+              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom: 16 }}>
                 <div>
-                  <h3 style={{ fontWeight: 600, fontSize: 15, color: '#d4d4d8' }}>营收趋势</h3>
-                  <p style={{ fontSize: 12, color: '#52525b', marginTop: 2 }}>近 24 小时营收统计</p>
+                  <h3 style={{ fontWeight:600, fontSize:15, color:'#e4e4e7' }}>营收趋势</h3>
+                  <p style={{ fontSize:11, color:'#71717a', marginTop:2 }}>近 24 小时营收统计</p>
                 </div>
-                <div style={{ display: 'flex', gap: 4, background: 'rgba(255,255,255,0.03)', borderRadius: 8, padding: 3 }}>
-                  {['时','日','周'].map(m => (
-                    <button key={m} style={{ padding: '4px 10px', borderRadius: 6, fontSize: 12, border: 'none', cursor: 'pointer',
-                      background: m === '时' ? 'rgba(6,182,212,0.12)' : 'transparent', color: m === '时' ? '#22d3ee' : '#52525b', fontWeight: 500 }}>
-                      {m}
-                    </button>
+                <div style={{ display:'flex', gap:4 }}>
+                  {['时','日','周'].map(t => (
+                    <button key={t} style={{ padding:'4px 12px', borderRadius:6, fontSize:12, fontWeight:500, border:'none', cursor:'pointer',
+                      background: t==='时' ? 'rgba(0,212,255,0.1)' : 'transparent', color: t==='时' ? '#00d4ff' : '#71717a' }}>{t}</button>
                   ))}
                 </div>
               </div>
-              <div style={{ height: 180, display: 'flex', alignItems: 'flex-end', gap: 3 }}>
-                {revenueData.map((v, i) => (
-                  <div key={i} style={{ flex: 1, position: 'relative' }}>
-                    <div style={{ height: `${(v/100)*100}%`, borderRadius: '3px 3px 0 0', cursor: 'pointer',
-                      background: i%3===0 ? '#06b6d4' : i%3===1 ? '#8b5cf6' : '#a78bfa', opacity: 0.45 + (v/200),
-                      transition: 'opacity 0.15s' }}
-                      onMouseEnter={e => e.target.style.opacity = 0.8}
-                      onMouseLeave={e => e.target.style.opacity = 0.45 + (v/200)}>
+              <Canvas3DBars data={revenueData} colors={['#00d4ff','#7c3aed','#a855f7']} height={150} />
+            </div>
+            <div className="glass-card p-5 animate-fade-in-up" style={{ animationDelay:'0.30s', opacity:0 }}>
+              <h3 style={{ fontWeight:600, fontSize:15, marginBottom:14, color:'#e4e4e7' }}>房态分布</h3>
+              <div style={{ display:'flex', flexDirection:'column', alignItems:'center' }}>
+                <DonutChart percentage={78} color="#00d4ff" size={110} strokeWidth={7}/>
+                <div style={{ width:'100%', marginTop:12, display:'flex', flexDirection:'column', gap:8 }}>
+                  {[{ label:'已入住', count:186, color:'#00d4ff' },{ label:'空闲', count:32, color:'#10b981' },{ label:'打扫中', count:14, color:'#fbbf24' },{ label:'维修中', count:6, color:'#ef4444' }].map(item => (
+                    <div key={item.label} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', fontSize:13 }}>
+                      <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                        <div style={{ width:10, height:10, borderRadius:2, background:item.color }}/>
+                        <span style={{ color:'#a1a1aa' }}>{item.label}</span>
+                      </div>
+                      <span style={{ fontWeight:500, color:'#e4e4e7' }}>{item.count}间</span>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
+          </div>
 
-            {/* 入住/退房时间轴 */}
-            <div className="card-embedded p-5 animate-slide-up" style={{ animationDelay: '0.06s', opacity: 0 }}>
-              <div style={{ marginBottom: 16 }}>
-                <h3 style={{ fontWeight: 600, fontSize: 15, color: '#d4d4d8' }}>时段分布</h3>
-                <p style={{ fontSize: 12, color: '#52525b', marginTop: 2 }}>今日入住 / 退房高峰</p>
+          {/* 时段分布 */}
+          <div className="glass-card p-5 animate-fade-in-up" style={{ animationDelay:'0.35s', opacity:0 }}>
+            <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14 }}>
+              <div>
+                <h3 style={{ fontWeight:600, fontSize:15, color:'#e4e4e7' }}>时段分布</h3>
+                <p style={{ fontSize:11, color:'#71717a', marginTop:2 }}>今日入住 / 退房高峰时段</p>
               </div>
-              <div style={{ height: 180, display: 'flex', alignItems: 'flex-end', gap: 12, padding: '0 4px' }}>
-                {timeSlots.map((s, i) => (
-                  <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                    <div style={{ display: 'flex', gap: 2, alignItems: 'flex-end', height: 120 }}>
-                      <div style={{ width: 10, height: `${(s.checkIns/maxSlotVal)*100}%`, borderRadius: '3px 3px 0 0',
-                        background: '#06b6d4', opacity: 0.7, transition: 'opacity 0.15s', cursor: 'pointer' }}
-                        onMouseEnter={e => e.target.style.opacity = 1}
-                        onMouseLeave={e => e.target.style.opacity = 0.7}
-                        title={`入住 ${s.checkIns}`}/>
-                      <div style={{ width: 10, height: `${(s.checkOuts/maxSlotVal)*100}%`, borderRadius: '3px 3px 0 0',
-                        background: '#f59e0b', opacity: 0.7, transition: 'opacity 0.15s', cursor: 'pointer' }}
-                        onMouseEnter={e => e.target.style.opacity = 1}
-                        onMouseLeave={e => e.target.style.opacity = 0.7}
-                        title={`退房 ${s.checkOuts}`}/>
-                    </div>
-                    <span style={{ fontSize: 10, color: '#52525b' }}>{s.time}</span>
-                  </div>
-                ))}
-              </div>
-              <div style={{ display: 'flex', gap: 16, marginTop: 12, justifyContent: 'center' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#71717a' }}>
-                  <span style={{ width: 8, height: 8, borderRadius: 2, background: '#06b6d4' }}/> 入住
-                </span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#71717a' }}>
-                  <span style={{ width: 8, height: 8, borderRadius: 2, background: '#f59e0b' }}/> 退房
-                </span>
+              <div style={{ display:'flex', alignItems:'center', gap:10, fontSize:12 }}>
+                <div style={{ display:'flex', alignItems:'center', gap:4 }}><div style={{ width:8, height:8, borderRadius:2, background:'#00d4ff' }}/>入住</div>
+                <div style={{ display:'flex', alignItems:'center', gap:4 }}><div style={{ width:8, height:8, borderRadius:2, background:'#fbbf24' }}/>退房</div>
               </div>
             </div>
-
-            {/* 房态分布 */}
-            <div className="card-embedded p-5 animate-slide-up" style={{ animationDelay: '0.12s', opacity: 0 }}>
-              <h3 style={{ fontWeight: 600, fontSize: 15, color: '#d4d4d8', marginBottom: 12 }}>房态分布</h3>
-              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
-                <DonutChart percentage={78} color="#06b6d4" size={110} strokeWidth={6}/>
-              </div>
-              {[
-                { label: '已入住', count: 186, color: '#06b6d4', pct: 78 },
-                { label: '空闲', count: 32, color: '#10b981', pct: 13 },
-                { label: '打扫中', count: 14, color: '#fbbf24', pct: 6 },
-                { label: '维修中', count: 6, color: '#ef4444', pct: 3 },
-              ].map(item => (
-                <div key={item.label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '5px 0', fontSize: 13 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <div style={{ width: 8, height: 8, borderRadius: 2, background: item.color }}/>
-                    <span style={{ color: '#a1a1aa' }}>{item.label}</span>
+            <div style={{ display:'flex', gap: 4, alignItems:'end' }}>
+              {[['06:00',2,0],['08:00',5,3],['10:00',8,6],['12:00',12,15],['14:00',18,8],['16:00',6,4],['18:00',4,2],['20:00',3,1]].map(([t, ci, co]) => (
+                <div key={t} style={{ flex:1, textAlign:'center' }}>
+                  <div style={{ display:'flex', flexDirection:'column', gap:1, alignItems:'center' }}>
+                    <div className="tooltip-trigger" style={{ width:'100%', display:'flex', flexDirection:'column', alignItems:'center', gap:2 }}>
+                      <div style={{ width:'70%', height: Math.max(Number(ci)*2, 2), borderRadius:'4px 4px 0 0', background:'linear-gradient(180deg, #00d4ff, #00d4ff44)', cursor:'pointer', transition:'filter 0.2s', minHeight:3 }}
+                        onMouseEnter={e => e.target.style.filter = 'brightness(1.3)'}
+                        onMouseLeave={e => e.target.style.filter = 'none'}/>
+                      <div style={{ width:'70%', height: Math.max(Number(co)*2, 2), borderRadius:'4px 4px 0 0', background:'linear-gradient(180deg, #fbbf24, #fbbf2444)', cursor:'pointer', minHeight:3 }}
+                        onMouseEnter={e => e.target.style.filter = 'brightness(1.3)'}
+                        onMouseLeave={e => e.target.style.filter = 'none'}/>
+                      <div className="tooltip-text">入住 {ci} · 退房 {co}</div>
+                    </div>
+                    <span style={{ fontSize:10, color:'#52525b', marginTop:4 }}>{t}</span>
                   </div>
-                  <span style={{ fontWeight: 600, color: '#d4d4d8' }}>{item.count}间</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* 最近预订 */}
-          <div className="card-embedded p-5 animate-slide-up" style={{ animationDelay: '0.18s', opacity: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+          <div className="glass-card p-5 animate-fade-in-up scanning" style={{ animationDelay:'0.40s', opacity:0 }}>
+            <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14 }}>
               <div>
-                <h3 style={{ fontWeight: 600, fontSize: 15, color: '#d4d4d8' }}>最近预订</h3>
-                <p style={{ fontSize: 12, color: '#52525b', marginTop: 2 }}>最新 5 条记录</p>
+                <h3 style={{ fontWeight:600, fontSize:15, color:'#e4e4e7' }}>最近预订</h3>
+                <p style={{ fontSize:11, color:'#71717a', marginTop:2 }}>最新 5 条记录</p>
               </div>
-              <button style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#22d3ee', background: 'none', border: 'none', cursor: 'pointer', padding: '4px 8px', borderRadius: 6 }}
-                onMouseEnter={e => e.currentTarget.style.background = 'rgba(6,182,212,0.06)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'none'}>
-                查看全部 <Icon name="ArrowUpRight" size={11} color="#22d3ee"/>
+              <button style={{ display:'flex', alignItems:'center', gap:4, fontSize:12, color:'#00d4ff', background:'none', border:'none', cursor:'pointer' }}>
+                查看全部 <Icon name="ArrowUpRight" size={12} color="#00d4ff"/>
               </button>
             </div>
-            <div style={{ overflowX: 'auto' }}>
-              <table className="data-table" style={{ width: '100%' }}>
+            <div style={{ overflowX:'auto' }}>
+              <table className="data-table" style={{ width:'100%' }}>
                 <thead>
                   <tr>
-                    <th style={{ textAlign: 'left', padding: '10px 16px', borderRadius: '8px 0 0 8px' }}>客人</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>房号</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>房型</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>入住 - 离店</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>金额</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>状态</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px', borderRadius: '0 8px 8px 0' }}>操作</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px', borderRadius:'8px 0 0 0' }}>客人</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>房号</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>房型</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>入住 - 离店</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>金额</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px', borderRadius:'0 8px 0 0' }}>状态</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {recentBookings.map((b, i) => (
-                    <tr key={i}>
-                      <td style={{ padding: '12px 16px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <div style={{ width: 30, height: 30, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 600, background: `hsl(${i*60},40%,28%)`, color: '#e4e4e7' }}>{b.guest[0]}</div>
-                          <div>
-                            <div style={{ fontWeight: 500, fontSize: 13 }}>{b.guest}</div>
-                            <div style={{ fontSize: 11, color: '#52525b' }}>{b.phone}</div>
-                          </div>
+                  {recentBookings.map((b,i) => (
+                    <tr key={i} className="transition-colors">
+                      <td style={{ padding:'12px 12px' }}>
+                        <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                          <div style={{ width:28, height:28, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, fontWeight:600, color:'white', background: `hsl(${i*60+200}, 50%, 35%)` }}>{b.guest[0]}</div>
+                          <span style={{ fontSize:13, fontWeight:500 }}>{b.guest}</span>
                         </div>
                       </td>
-                      <td style={{ padding: '12px 16px', fontFamily: 'monospace', fontSize: 13, color: '#a1a1aa' }}>{b.room}</td>
-                      <td style={{ padding: '12px 16px', fontSize: 13, color: '#a1a1aa' }}>{b.type}</td>
-                      <td style={{ padding: '12px 16px', fontSize: 13, color: '#a1a1aa' }}>{b.checkIn} → {b.checkOut}</td>
-                      <td style={{ padding: '12px 16px', fontWeight: 600, fontSize: 13 }}>¥{b.amount.toLocaleString()}</td>
-                      <td style={{ padding: '12px 16px' }}>
-                        <span className={`${statusStyle(b.status)}`} style={{ fontSize: 11, padding: '3px 8px', borderRadius: 6, fontWeight: 500 }}>
-                          {b.status}
-                        </span>
-                      </td>
-                      <td style={{ padding: '12px 16px' }}>
-                        <div style={{ display: 'flex', gap: 6 }}>
-                          <Tooltip text="查看详情">
-                            <button style={{ padding: 4, borderRadius: 6, background: 'none', border: 'none', cursor: 'pointer' }}
-                              onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
-                              onMouseLeave={e => e.currentTarget.style.background = 'none'}>
-                              <Icon name="Search" size={14} color="#71717a"/>
-                            </button>
-                          </Tooltip>
-                          <Tooltip text="编辑">
-                            <button style={{ padding: 4, borderRadius: 6, background: 'none', border: 'none', cursor: 'pointer' }}
-                              onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
-                              onMouseLeave={e => e.currentTarget.style.background = 'none'}>
-                              <Icon name="Edit" size={14} color="#71717a"/>
-                            </button>
-                          </Tooltip>
-                        </div>
-                      </td>
+                      <td style={{ padding:'12px 12px', fontFamily:'monospace', fontSize:13, color:'#a1a1aa' }}>{b.room}</td>
+                      <td style={{ padding:'12px 12px', fontSize:13, color:'#a1a1aa' }}>{b.type}</td>
+                      <td style={{ padding:'12px 12px', fontSize:12, color:'#a1a1aa' }}>{b.checkIn} → {b.checkOut}</td>
+                      <td style={{ padding:'12px 12px', fontSize:13, fontWeight:600 }}>¥{b.amount.toLocaleString()}</td>
+                      <td style={{ padding:'12px 12px' }}><span className={`${st(b.status)}`} style={{ fontSize:11, padding:'3px 10px', borderRadius:12 }}>{b.status}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -815,77 +1205,71 @@
       );
     };
 
-    // ==================== 客房管理 ====================
+    // ==================== 客房管理 (增强版) ====================
     const RoomManagement = () => {
       const [filter, setFilter] = useState('all');
       const [viewMode, setViewMode] = useState('card');
       const [selectedRoom, setSelectedRoom] = useState(null);
       const [contextMenu, setContextMenu] = useState(null);
+      const [flippedRooms, setFlippedRooms] = useState(new Set());
+
+      const toggleFlip = (roomId) => {
+        setFlippedRooms(prev => {
+          const next = new Set(prev);
+          next.has(roomId) ? next.delete(roomId) : next.add(roomId);
+          return next;
+        });
+      };
       const floors = [8,7,6,5,4,3];
       const rooms = [
-        { id: '8801', type: '总统套房', floor: 8, price: 12800, status: 'occupied', guest: '张三丰', nights: '2/3', amenities: ['wifi','tv','coffee','wind'], phone: '138****8888', checkIn: '07-02', checkOut: '07-05' },
-        { id: '8802', type: '总统套房', floor: 8, price: 12800, status: 'available', amenities: ['wifi','tv','coffee','wind'] },
-        { id: '7708', type: '行政套房', floor: 7, price: 5600, status: 'occupied', guest: '赵小丽', nights: '2/4', amenities: ['wifi','tv','coffee'], phone: '136****7777', checkIn: '07-02', checkOut: '07-06' },
-        { id: '7705', type: '行政套房', floor: 7, price: 5600, status: 'cleaning', amenities: ['wifi','tv','coffee'] },
-        { id: '6605', type: '豪华大床房', floor: 6, price: 1680, status: 'booked', guest: '李思思', amenities: ['wifi','tv'], phone: '139****6666', checkIn: '07-03', checkOut: '07-04' },
-        { id: '6602', type: '豪华大床房', floor: 6, price: 1680, status: 'available', amenities: ['wifi','tv'] },
-        { id: '5512', type: '商务双床房', floor: 5, price: 2400, status: 'occupied', guest: '王大明', nights: '2/2', amenities: ['wifi','tv','wind'], phone: '137****9999', checkIn: '07-01', checkOut: '07-03' },
-        { id: '5508', type: '商务双床房', floor: 5, price: 2400, status: 'maintenance', amenities: ['wifi','tv','wind'] },
-        { id: '4402', type: '标准大床房', floor: 4, price: 880, status: 'available', amenities: ['wifi'] },
-        { id: '4406', type: '标准大床房', floor: 4, price: 880, status: 'occupied', guest: '陈志远', nights: '1/1', amenities: ['wifi'], phone: '135****5555', checkIn: '07-04', checkOut: '07-05' },
-        { id: '3301', type: '经济单人间', floor: 3, price: 480, status: 'available', amenities: ['wifi'] },
-        { id: '3304', type: '经济单人间', floor: 3, price: 480, status: 'cleaning', amenities: ['wifi'] },
+        { id:'8801', type:'总统套房', floor:8, price:12800, status:'occupied', guest:'张三丰', amenities:['wifi','tv','coffee','wind'], checkIn:'07-02', checkOut:'07-05', nights:3, nightsDone:2 },
+        { id:'8802', type:'总统套房', floor:8, price:12800, status:'available', amenities:['wifi','tv','coffee','wind'] },
+        { id:'7708', type:'行政套房', floor:7, price:5600, status:'occupied', guest:'赵小丽', amenities:['wifi','tv','coffee'], checkIn:'07-02', checkOut:'07-06', nights:4, nightsDone:2 },
+        { id:'7705', type:'行政套房', floor:7, price:5600, status:'cleaning', amenities:['wifi','tv','coffee'] },
+        { id:'6605', type:'豪华大床房', floor:6, price:1680, status:'booked', guest:'李思思', amenities:['wifi','tv'] },
+        { id:'6602', type:'豪华大床房', floor:6, price:1680, status:'available', amenities:['wifi','tv'] },
+        { id:'5512', type:'商务双床房', floor:5, price:2400, status:'occupied', guest:'王大明', amenities:['wifi','tv','wind'], checkIn:'07-01', checkOut:'07-03', nights:2, nightsDone:2 },
+        { id:'5508', type:'商务双床房', floor:5, price:2400, status:'maintenance', amenities:['wifi','tv','wind'] },
+        { id:'4402', type:'标准大床房', floor:4, price:880, status:'available', amenities:['wifi'] },
+        { id:'4406', type:'标准大床房', floor:4, price:880, status:'occupied', guest:'陈志远', amenities:['wifi'], checkIn:'07-04', checkOut:'07-05', nights:1, nightsDone:1 },
+        { id:'3301', type:'经济单人间', floor:3, price:480, status:'available', amenities:['wifi'] },
+        { id:'3304', type:'经济单人间', floor:3, price:480, status:'cleaning', amenities:['wifi'] },
       ];
-
       const filtered = filter === 'all' ? rooms : rooms.filter(r => r.status === filter);
-      const amenityNames = { wifi: 'Wifi', tv: 'Tv', coffee: 'Coffee', wind: 'Wind' };
-
+      const amenityNames = { wifi:'Wifi', tv:'Tv', coffee:'Coffee', wind:'Wind' };
       const statusConfig = {
-        available: { label: '空闲', cls: 'badge-success', bg: 'rgba(16,185,129,0.06)', border: 'rgba(16,185,129,0.12)' },
-        occupied: { label: '已入住', cls: 'badge-info', bg: 'rgba(6,182,212,0.06)', border: 'rgba(6,182,212,0.12)' },
-        cleaning: { label: '打扫中', cls: 'badge-warning', bg: 'rgba(251,191,36,0.06)', border: 'rgba(251,191,36,0.12)' },
-        maintenance: { label: '维修中', cls: 'badge-danger', bg: 'rgba(239,68,68,0.06)', border: 'rgba(239,68,68,0.12)' },
-        booked: { label: '已预订', cls: 'badge-success', bg: 'rgba(16,185,129,0.06)', border: 'rgba(16,185,129,0.12)' },
+        available: { label:'空闲', cls:'badge-available', bg:'rgba(16,185,129,0.08)', border:'rgba(16,185,129,0.2)' },
+        occupied: { label:'已入住', cls:'badge-occupied', bg:'rgba(0,212,255,0.08)', border:'rgba(0,212,255,0.2)' },
+        cleaning: { label:'打扫中', cls:'badge-cleaning', bg:'rgba(251,191,36,0.08)', border:'rgba(251,191,36,0.2)' },
+        maintenance: { label:'维修中', cls:'badge-maintenance', bg:'rgba(239,68,68,0.08)', border:'rgba(239,68,68,0.2)' },
+        booked: { label:'已预订', cls:'badge-available', bg:'rgba(16,185,129,0.08)', border:'rgba(16,185,129,0.2)' },
       };
 
       useEffect(() => {
-        const handler = () => setContextMenu(null);
-        if (contextMenu) { document.addEventListener('click', handler); return () => document.removeEventListener('click', handler); }
-      }, [contextMenu]);
+        const close = () => setContextMenu(null);
+        document.addEventListener('click', close);
+        return () => document.removeEventListener('click', close);
+      }, []);
 
       return (
-        <div className="animate-slide-up" style={{ opacity: 0 }}>
-          {/* 筛选栏 + 视图切换 */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {[
-                { key: 'all', label: '全部', count: rooms.length },
-                { key: 'available', label: '空闲', count: rooms.filter(r => r.status === 'available').length },
-                { key: 'occupied', label: '已入住', count: rooms.filter(r => r.status === 'occupied').length },
-                { key: 'cleaning', label: '打扫中', count: rooms.filter(r => r.status === 'cleaning').length },
-                { key: 'maintenance', label: '维修中', count: rooms.filter(r => r.status === 'maintenance').length },
-              ].map(f => (
+        <div style={{ display:'flex', flexDirection:'column', gap:16 }} className="animate-fade-in-up" style={{ opacity:0 }}>
+          {/* 筛选 + 视图切换 */}
+          <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:8 }}>
+            <div style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
+              {[{ key:'all', label:'全部' },{ key:'available', label:'空闲' },{ key:'occupied', label:'已入住' },{ key:'cleaning', label:'打扫中' },{ key:'maintenance', label:'维修中' }].map(f => (
                 <button key={f.key} onClick={() => setFilter(f.key)}
-                  style={{
-                    padding: '7px 14px', borderRadius: 8, fontSize: 13, fontWeight: 500, border: '1px solid',
-                    borderColor: filter === f.key ? 'rgba(6,182,212,0.25)' : 'transparent',
-                    background: filter === f.key ? 'rgba(6,182,212,0.08)' : 'rgba(255,255,255,0.02)',
-                    color: filter === f.key ? '#22d3ee' : '#71717a', cursor: 'pointer',
-                    transition: 'all 0.15s'
-                  }}>
-                  {f.label} <span style={{ opacity: 0.5, fontSize: 11, marginLeft: 4 }}>{f.count}</span>
+                  style={{ padding:'7px 14px', borderRadius:8, fontSize:12, fontWeight:500, border:'1px solid', cursor:'pointer',
+                    background: filter===f.key ? 'rgba(0,212,255,0.1)' : 'transparent',
+                    color: filter===f.key ? '#00d4ff' : '#71717a',
+                    borderColor: filter===f.key ? 'rgba(0,212,255,0.2)' : 'rgba(255,255,255,0.06)',
+                    transition:'all 0.2s' }}>
+                  {f.label} <span style={{ marginLeft:4, fontSize:10, opacity:0.6 }}>{rooms.filter(r => f.key==='all' || r.status===f.key).length}</span>
                 </button>
               ))}
             </div>
-            <div style={{ display: 'flex', gap: 4, background: 'rgba(255,255,255,0.03)', borderRadius: 8, padding: 3 }}>
-              {[{ mode: 'card', icon: 'LayoutGrid' }, { mode: 'list', icon: 'LayoutList' }].map(v => (
-                <button key={v.mode} onClick={() => setViewMode(v.mode)}
-                  style={{ padding: '5px 8px', borderRadius: 6, border: 'none', cursor: 'pointer',
-                    background: viewMode === v.mode ? 'rgba(255,255,255,0.06)' : 'transparent',
-                    transition: 'background 0.15s' }}>
-                  <Icon name={v.icon} size={15} color={viewMode === v.mode ? '#d4d4d8' : '#52525b'}/>
-                </button>
-              ))}
+            <div style={{ display:'flex', gap:4 }}>
+              <button onClick={() => setViewMode('card')} style={{ padding:6, borderRadius:6, background: viewMode==='card'?'rgba(255,255,255,0.04)':'transparent', border:'none', cursor:'pointer' }}><Icon name="LayoutGrid" size={16} color={viewMode==='card'?'#00d4ff':'#71717a'}/></button>
+              <button onClick={() => setViewMode('list')} style={{ padding:6, borderRadius:6, background: viewMode==='list'?'rgba(255,255,255,0.04)':'transparent', border:'none', cursor:'pointer' }}><Icon name="LayoutList" size={16} color={viewMode==='list'?'#00d4ff':'#71717a'}/></button>
             </div>
           </div>
 
@@ -893,130 +1277,134 @@
           {floors.map(floor => {
             const floorRooms = filtered.filter(r => r.floor === floor);
             if (floorRooms.length === 0) return null;
-            const floorRevenue = floorRooms.reduce((s, r) => s + (r.status !== 'maintenance' ? r.price : 0), 0);
-            const floorAvailable = floorRooms.filter(r => r.status === 'available').length;
+            const floorRevenue = floorRooms.reduce((s,r) => s + r.price, 0);
+            const vacantCount = floorRooms.filter(r => r.status === 'available').length;
             return (
-              <div key={floor} className="card-embedded p-5 animate-slide-up" style={{ marginBottom: 16, opacity: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <div style={{ width: 3, height: 20, borderRadius: 2, background: '#06b6d4' }}/>
-                    <span style={{ fontWeight: 600, fontSize: 15 }}>{floor}F</span>
-                    <span style={{ fontSize: 12, color: '#52525b' }}>{floorRooms.length}间客房</span>
-                    <span style={{ fontSize: 12, color: '#52525b' }}>· {floorAvailable}间空闲</span>
+              <div key={floor} className="glass-card p-5 animate-fade-in-up" style={{ opacity:0 }}>
+                <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12 }}>
+                  <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+                    <div style={{ width:3, height:18, borderRadius:2, background:'linear-gradient(180deg, #00d4ff, #7c3aed)' }}/>
+                    <h3 style={{ fontWeight:600, fontSize:15, color:'#e4e4e7' }}>{floor}F</h3>
+                    <span style={{ fontSize:12, color:'#71717a' }}>{floorRooms.length}间客房 · {vacantCount}间空闲</span>
                   </div>
-                  <span style={{ fontSize: 12, color: '#71717a' }}>
-                    该层营收预估 <span style={{ color: '#22d3ee', fontWeight: 600 }}>¥{floorRevenue.toLocaleString()}</span>
-                  </span>
+                  <div style={{ fontSize:12, color:'#52525b' }}>该层营收预估 <span style={{ color:'#22d3ee', fontWeight:600 }}>¥{floorRevenue.toLocaleString()}</span></div>
                 </div>
-
-                {viewMode === 'card' ? (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
-                    {floorRooms.map(room => {
-                      const sc = statusConfig[room.status];
+                <div style={{ display:'grid', gridTemplateColumns:`repeat(${viewMode==='card' ? 'auto-fill' : '1fr'}, minmax(${viewMode==='card' ? '250px' : '100%'}, 1fr))`, gap:10 }}>
+                  {floorRooms.map(room => {
+                    const sc = statusConfig[room.status];
+                    const progressPct = room.nights ? Math.round((room.nightsDone / room.nights) * 100) : 0;
+                    if (viewMode === 'list') {
                       return (
-                        <div key={room.id} className="card-outline" style={{ padding: 16, cursor: 'pointer' }}
+                        <div key={room.id} className="card-interactive" style={{ display:'flex', alignItems:'center', padding:'10px 14px', gap:14 }}
                           onClick={() => setSelectedRoom(room)}
-                          onContextMenu={(e) => {
-                            e.preventDefault();
-                            setContextMenu({ x: e.clientX, y: e.clientY, room });
-                          }}>
-                          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 }}>
-                            <div>
-                              <div style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: 17 }}>{room.id}</div>
-                              <div style={{ fontSize: 12, color: '#52525b', marginTop: 2 }}>{room.type}</div>
-                            </div>
-                            <span className={sc.cls} style={{ fontSize: 11, padding: '3px 8px', borderRadius: 6, fontWeight: 500 }}>
-                              {sc.label}
-                            </span>
-                          </div>
-                          {room.guest && (
-                            <div style={{ marginBottom: 10 }}>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                <div style={{ width: 24, height: 24, borderRadius: '50%', background: '#06b6d4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 600, color: 'white' }}>
-                                  {room.guest[0]}
-                                </div>
-                                <div>
-                                  <div style={{ fontSize: 13, fontWeight: 500 }}>{room.guest}</div>
-                                  {room.nights && (
-                                    <div style={{ marginTop: 4 }}>
-                                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                        <div style={{ flex: 1, height: 3, borderRadius: 2, background: 'rgba(255,255,255,0.06)', overflow: 'hidden' }}>
-                                          <div style={{ height: '100%', borderRadius: 2, background: '#06b6d4',
-                                            width: `${(parseInt(room.nights.split('/')[0])/parseInt(room.nights.split('/')[1]))*100}%`,
-                                            transition: 'width 0.6s ease-out' }}/>
-                                        </div>
-                                        <span style={{ fontSize: 11, color: '#71717a' }}>{room.nights}晚</span>
-                                      </div>
-                                    </div>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-                          )}
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+                          onContextMenu={e => { e.preventDefault(); setContextMenu({ x:e.clientX, y:e.clientY, room }); }}>
+                          <span style={{ fontFamily:'monospace', fontWeight:700, fontSize:14, width:50 }}>{room.id}</span>
+                          <span style={{ fontSize:13, color:'#a1a1aa', flex:1 }}>{room.type}</span>
+                          <span className={sc.cls} style={{ fontSize:10, padding:'2px 8px', borderRadius:6 }}>{sc.label}</span>
+                          <span style={{ fontSize:12, color:'#a1a1aa' }}>{room.guest || '-'}</span>
+                          <span style={{ fontSize:12, color:'#a1a1aa' }}>{room.checkIn ? `${room.checkIn} - ${room.checkOut}` : '-'}</span>
+                          <div style={{ display:'flex', gap:4 }}>
                             {room.amenities.map(a => <Icon key={a} name={amenityNames[a]} size={12} color="#52525b"/>)}
-                          </div>
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 10, borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-                            <span style={{ fontWeight: 700, fontSize: 14, color: '#06b6d4' }}>¥{room.price}<span style={{ fontSize: 11, fontWeight: 400, color: '#52525b' }}>/晚</span></span>
-                            {room.checkIn && <span style={{ fontSize: 11, color: '#52525b' }}>{room.checkIn} - {room.checkOut}</span>}
                           </div>
                         </div>
                       );
-                    })}
-                  </div>
-                ) : (
-                  <table className="data-table" style={{ width: '100%' }}>
-                    <thead>
-                      <tr>
-                        <th style={{ textAlign: 'left', padding: '10px 16px', borderRadius: '8px 0 0 8px' }}>房号</th>
-                        <th style={{ textAlign: 'left', padding: '10px 16px' }}>房型</th>
-                        <th style={{ textAlign: 'left', padding: '10px 16px' }}>价格</th>
-                        <th style={{ textAlign: 'left', padding: '10px 16px' }}>状态</th>
-                        <th style={{ textAlign: 'left', padding: '10px 16px' }}>客人</th>
-                        <th style={{ textAlign: 'left', padding: '10px 16px' }}>入住 - 离店</th>
-                        <th style={{ textAlign: 'left', padding: '10px 16px', borderRadius: '0 8px 8px 0' }}>设施</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {floorRooms.map(room => {
-                        const sc = statusConfig[room.status];
-                        return (
-                          <tr key={room.id} style={{ cursor: 'pointer' }} onClick={() => setSelectedRoom(room)}>
-                            <td style={{ padding: '12px 16px', fontFamily: 'monospace', fontWeight: 600, fontSize: 13 }}>{room.id}</td>
-                            <td style={{ padding: '12px 16px', fontSize: 13, color: '#a1a1aa' }}>{room.type}</td>
-                            <td style={{ padding: '12px 16px', fontWeight: 600, fontSize: 13 }}>¥{room.price}</td>
-                            <td style={{ padding: '12px 16px' }}>
-                              <span className={sc.cls} style={{ fontSize: 11, padding: '3px 8px', borderRadius: 6, fontWeight: 500 }}>{sc.label}</span>
-                            </td>
-                            <td style={{ padding: '12px 16px', fontSize: 13 }}>{room.guest || '-'}</td>
-                            <td style={{ padding: '12px 16px', fontSize: 13, color: '#a1a1aa' }}>{room.checkIn ? `${room.checkIn} - ${room.checkOut}` : '-'}</td>
-                            <td style={{ padding: '12px 16px' }}>
-                              <div style={{ display: 'flex', gap: 6 }}>{room.amenities.map(a => <Icon key={a} name={amenityNames[a]} size={12} color="#52525b"/>)}</div>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                )}
+                    }
+                    return (
+                      <div key={room.id} className={`flip-card ${flippedRooms.has(room.id) ? 'flipped' : ''}`}>
+                        <div className="flip-card-inner">
+                          {/* 正面 */}
+                          <div className="flip-card-front">
+                            <div className="card-outline" style={{ padding:14, cursor:'pointer' }}
+                              onClick={() => toggleFlip(room.id)}
+                              onContextMenu={e => { e.preventDefault(); setContextMenu({ x:e.clientX, y:e.clientY, room }); }}>
+                              <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', marginBottom:10 }}>
+                                <div>
+                                  <div style={{ fontFamily:'monospace', fontWeight:700, fontSize:16 }}>{room.id}</div>
+                                  <div style={{ fontSize:11, color:'#71717a', marginTop:2 }}>{room.type}</div>
+                                </div>
+                                <span className={sc.cls} style={{ fontSize:10, padding:'2px 8px', borderRadius:6, fontWeight:500 }}>{sc.label}</span>
+                              </div>
+                              {room.guest && (
+                                <div style={{ marginBottom:8 }}>
+                                  <div style={{ display:'flex', alignItems:'center', gap:6 }}>
+                                    <div style={{ width:22, height:22, borderRadius:'50%', background:'linear-gradient(135deg, #00d4ff, #7c3aed)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, fontWeight:600, color:'white' }}>{room.guest[0]}</div>
+                                    <div>
+                                      <div style={{ fontSize:12, fontWeight:500 }}>{room.guest}</div>
+                                      {room.nights && <div style={{ fontSize:10, color:'#52525b' }}>{room.nightsDone}/{room.nights}晚</div>}
+                                    </div>
+                                  </div>
+                                  {room.nights && (
+                                    <div style={{ marginTop:6, height:3, borderRadius:3, background:'rgba(255,255,255,0.06)' }}>
+                                      <div className="progress-glow" style={{ height:'100%', borderRadius:3, width:`${progressPct}%`, transition:'width 1s ease-out' }}/>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                              <div style={{ display:'flex', gap:4, marginBottom:6 }}>
+                                {room.amenities.map(a => <Icon key={a} name={amenityNames[a]} size={12} color="#52525b"/>)}
+                              </div>
+                              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                                <span className="text-gradient" style={{ fontSize:13, fontWeight:700 }}>¥{room.price}/晚</span>
+                                {room.checkIn && <span style={{ fontSize:11, color:'#52525b' }}>{room.checkIn} - {room.checkOut}</span>}
+                              </div>
+                              <div style={{ textAlign:'center', marginTop:6 }}>
+                                <span style={{ fontSize:10, color:'#52525b' }}>点击翻转查看详情 →</span>
+                              </div>
+                            </div>
+                          </div>
+                          {/* 背面 */}
+                          <div className="flip-card-back">
+                            <div className="card-outline" style={{ padding:14, display:'flex', flexDirection:'column', gap:10, background:'rgba(10,10,20,0.95)', height:'100%' }}>
+                              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                                <span style={{ fontFamily:'monospace', fontWeight:700, fontSize:16 }}>{room.id}</span>
+                                <button onClick={(e) => { e.stopPropagation(); toggleFlip(room.id); }}
+                                  style={{ background:'none', border:'none', cursor:'pointer', padding:4 }}>
+                                  <Icon name="X" size={14} color="#71717a"/>
+                                </button>
+                              </div>
+                              <div style={{ fontSize:13, color:'#a1a1aa' }}>{room.type} · {room.floor}F</div>
+                              <div style={{ fontSize:16, fontWeight:700, color:'#22d3ee' }}>¥{room.price}<span style={{ fontSize:11, fontWeight:400, color:'#71717a' }}>/晚</span></div>
+                              <span className={sc.cls} style={{ fontSize:11, padding:'3px 10px', borderRadius:6, display:'inline-block', width:'fit-content' }}>{sc.label}</span>
+                              {room.guest && (
+                                <div>
+                                  <div style={{ fontSize:10, color:'#52525b', marginBottom:2 }}>当前客人</div>
+                                  <div style={{ fontSize:13, fontWeight:500 }}>{room.guest}</div>
+                                  {room.checkIn && <div style={{ fontSize:11, color:'#71717a' }}>{room.checkIn} → {room.checkOut}</div>}
+                                </div>
+                              )}
+                              {room.amenities && (
+                                <div>
+                                  <div style={{ fontSize:10, color:'#52525b', marginBottom:4 }}>设施</div>
+                                  <div style={{ display:'flex', gap:6 }}>
+                                    {room.amenities.map(a => <Icon key={a} name={amenityNames[a]} size={14} color="#00d4ff"/>)}
+                                  </div>
+                                </div>
+                              )}
+                              <div style={{ display:'flex', gap:6, marginTop:'auto' }}>
+                                <button onClick={(e) => { e.stopPropagation(); window._addToast(`办理入住 - ${room.id}`, 'success'); }}
+                                  style={{ flex:1, padding:'8px', borderRadius:6, background:'rgba(0,212,255,0.1)', border:'1px solid rgba(0,212,255,0.2)', color:'#22d3ee', cursor:'pointer', fontSize:11 }}>办理入住</button>
+                                <button onClick={(e) => { e.stopPropagation(); window._addToast(`办理退房 - ${room.id}`, 'success'); }}
+                                  style={{ flex:1, padding:'8px', borderRadius:6, background:'rgba(245,158,11,0.1)', border:'1px solid rgba(245,158,11,0.2)', color:'#f59e0b', cursor:'pointer', fontSize:11 }}>办理退房</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             );
           })}
 
           {/* 右键菜单 */}
           {contextMenu && (
-            <div style={{ position: 'fixed', left: contextMenu.x, top: contextMenu.y, zIndex: 300,
-              background: '#1a1a2e', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12,
-              minWidth: 160, boxShadow: '0 12px 32px rgba(0,0,0,0.5)', overflow: 'hidden' }}>
-              {[
-                { label: '办理入住', icon: 'Check', color: '#10b981' },
-                { label: '办理退房', icon: 'LogOut', color: '#f59e0b' },
-                { label: '设为打扫', icon: 'Coffee', color: '#06b6d4' },
-                { label: '报维修', icon: 'AlertCircle', color: '#ef4444' },
-              ].map((item, i) => (
-                <button key={i} onClick={() => { window._addToast(`${item.label} - ${contextMenu.room.id} 操作已提交`, item.color === '#ef4444' ? 'error' : 'success'); setContextMenu(null); }}
-                  style={{ width: '100%', textAlign: 'left', padding: '10px 16px', background: 'none', border: 'none',
-                    color: '#d4d4d8', fontSize: 13, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 10 }}
+            <div style={{ position:'fixed', left:contextMenu.x, top:contextMenu.y, zIndex:300,
+              background:'#1a1a2e', border:'1px solid rgba(255,255,255,0.08)', borderRadius:12,
+              minWidth:150, boxShadow:'0 12px 32px rgba(0,0,0,0.5)', overflow:'hidden' }}>
+              {[{ label:'办理入住', icon:'Check', color:'#10b981' },{ label:'办理退房', icon:'LogOut', color:'#f59e0b' },{ label:'设为打扫', icon:'Coffee', color:'#06b6d4' },{ label:'报维修', icon:'AlertCircle', color:'#ef4444' }].map((item,i) => (
+                <button key={i} onClick={() => { window._addToast(`${item.label} - ${contextMenu.room.id} 操作已提交`, item.color==='#ef4444'?'error':'success'); setContextMenu(null); }}
+                  style={{ width:'100%', textAlign:'left', padding:'10px 16px', background:'none', border:'none', color:'#d4d4d8', fontSize:13, cursor:'pointer', display:'flex', alignItems:'center', gap:10 }}
                   onMouseEnter={e => e.target.style.background = 'rgba(255,255,255,0.04)'}
                   onMouseLeave={e => e.target.style.background = 'none'}>
                   <Icon name={item.icon} size={14} color={item.color}/> {item.label}
@@ -1026,225 +1414,134 @@
           )}
 
           {/* 客房详情 Modal */}
-          <Modal open={!!selectedRoom} onClose={() => setSelectedRoom(null)} title={`客房详情 - ${selectedRoom?.id || ''}`} width={500}>
+          <Modal open={!!selectedRoom} onClose={() => setSelectedRoom(null)} title={`客房详情 - ${selectedRoom?.id || ''}`} width={460}>
             {selectedRoom && (() => { const sc = statusConfig[selectedRoom.status]; return (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                  <div>
-                    <div style={{ fontSize: 11, color: '#52525b', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.05em' }}>房型</div>
-                    <div style={{ fontWeight: 600 }}>{selectedRoom.type}</div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: 11, color: '#52525b', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.05em' }}>价格</div>
-                    <div style={{ fontWeight: 600, color: '#22d3ee' }}>¥{selectedRoom.price}/晚</div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: 11, color: '#52525b', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.05em' }}>状态</div>
-                    <span className={sc.cls} style={{ fontSize: 11, padding: '3px 8px', borderRadius: 6, fontWeight: 500 }}>{sc.label}</span>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: 11, color: '#52525b', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.05em' }}>楼层</div>
-                    <div style={{ fontWeight: 600 }}>{selectedRoom.floor}F</div>
-                  </div>
-                  {selectedRoom.guest && <>
-                    <div>
-                      <div style={{ fontSize: 11, color: '#52525b', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.05em' }}>客人</div>
-                      <div style={{ fontWeight: 600 }}>{selectedRoom.guest}</div>
-                    </div>
-                    <div>
-                      <div style={{ fontSize: 11, color: '#52525b', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.05em' }}>电话</div>
-                      <div style={{ fontWeight: 600, color: '#a1a1aa' }}>{selectedRoom.phone}</div>
-                    </div>
-                  </>}
+              <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
+                <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10 }}>
+                  <div><div style={{ fontSize:10, color:'#52525b', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>房型</div><div style={{ fontWeight:600 }}>{selectedRoom.type}</div></div>
+                  <div><div style={{ fontSize:10, color:'#52525b', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>价格</div><div style={{ fontWeight:600, color:'#22d3ee' }}>¥{selectedRoom.price}/晚</div></div>
+                  <div><div style={{ fontSize:10, color:'#52525b', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>状态</div><span className={sc.cls} style={{ fontSize:11, padding:'2px 10px', borderRadius:6 }}>{sc.label}</span></div>
+                  <div><div style={{ fontSize:10, color:'#52525b', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>楼层</div><div style={{ fontWeight:600 }}>{selectedRoom.floor}F</div></div>
+                  {selectedRoom.guest && <div><div style={{ fontSize:10, color:'#52525b', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>客人</div><div style={{ fontWeight:600 }}>{selectedRoom.guest}</div></div>}
+                  {selectedRoom.checkIn && <div><div style={{ fontSize:10, color:'#52525b', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>入住-离店</div><div style={{ fontWeight:600, fontSize:13 }}>{selectedRoom.checkIn} → {selectedRoom.checkOut}</div></div>}
                 </div>
-                <div>
-                  <div style={{ fontSize: 11, color: '#52525b', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.05em' }}>设施</div>
-                  <div style={{ display: 'flex', gap: 8 }}>{selectedRoom.amenities.map(a => <Icon key={a} name={amenityNames[a]} size={16} color="#a1a1aa"/>)}</div>
-                </div>
-                <div style={{ display: 'flex', gap: 8, paddingTop: 12, borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-                  <button onClick={() => { window._addToast('入住办理成功', 'success'); setSelectedRoom(null); }}
-                    style={{ flex: 1, padding: '10px', borderRadius: 8, background: '#10b981', color: 'white', border: 'none', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>
-                    办理入住
-                  </button>
-                  <button onClick={() => { window._addToast('退房办理成功', 'success'); setSelectedRoom(null); }}
-                    style={{ flex: 1, padding: '10px', borderRadius: 8, background: 'rgba(255,255,255,0.06)', color: '#d4d4d8', border: '1px solid rgba(255,255,255,0.08)', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>
-                    办理退房
-                  </button>
+                {selectedRoom.amenities && (
+                  <div>
+                    <div style={{ fontSize:10, color:'#52525b', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:6 }}>设施</div>
+                    <div style={{ display:'flex', gap:8 }}>
+                      {selectedRoom.amenities.map(a => (
+                        <div key={a} style={{ padding:'6px 12px', borderRadius:8, background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.06)', display:'flex', alignItems:'center', gap:6 }}>
+                          <Icon name={amenityNames[a]} size={14} color="#00d4ff"/> <span style={{ fontSize:12, color:'#a1a1aa' }}>{{wifi:'Wi-Fi', tv:'电视', coffee:'咖啡吧', wind:'新风系统'}[a]}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <div style={{ display:'flex', gap:8, marginTop:4 }}>
+                  <button style={{ flex:1, padding:'10px', borderRadius:8, background:'rgba(0,212,255,0.1)', border:'1px solid rgba(0,212,255,0.2)', color:'#22d3ee', fontWeight:500, cursor:'pointer', fontSize:13 }}>办理入住</button>
+                  <button style={{ flex:1, padding:'10px', borderRadius:8, background:'rgba(245,158,11,0.1)', border:'1px solid rgba(245,158,11,0.2)', color:'#f59e0b', fontWeight:500, cursor:'pointer', fontSize:13 }}>办理退房</button>
                 </div>
               </div>
-            ); })()}
+            );})()}
           </Modal>
         </div>
       );
     };
 
-    // ==================== 预订管理 ====================
+    // ==================== 预订管理 (增强版) ====================
     const BookingManagement = () => {
       const [filterStatus, setFilterStatus] = useState('all');
-      const [dateRange, setDateRange] = useState('today');
-      const [expandedRow, setExpandedRow] = useState(null);
-      const [selectedIds, setSelectedIds] = useState(new Set());
-
+      const [selected, setSelected] = useState(new Set());
+      const [expanded, setExpanded] = useState(null);
       const bookings = [
-        { id: 'BK20260702001', guest: '张三丰', phone: '138****8888', room: '8801', type: '总统套房', checkIn: '2026-07-02', checkOut: '2026-07-05', nights: 3, amount: 38400, deposit: 5000, status: 'checked_in', source: '官网', payment: '微信支付', remark: '需要加床' },
-        { id: 'BK20260702002', guest: '李思思', phone: '139****6666', room: '6605', type: '豪华大床房', checkIn: '2026-07-03', checkOut: '2026-07-04', nights: 1, amount: 1680, deposit: 500, status: 'confirmed', source: '携程', payment: '支付宝', remark: '' },
-        { id: 'BK20260702003', guest: '王大明', phone: '137****9999', room: '5512', type: '商务双床房', checkIn: '2026-07-01', checkOut: '2026-07-03', nights: 2, amount: 4800, deposit: 1000, status: 'checked_in', source: '美团', payment: '银行卡', remark: '无烟房' },
-        { id: 'BK20260702004', guest: '赵小丽', phone: '136****7777', room: '7708', type: '行政套房', checkIn: '2026-07-02', checkOut: '2026-07-06', nights: 4, amount: 22400, deposit: 3000, status: 'checked_in', source: '官网', payment: '微信支付', remark: '蜜月布置' },
-        { id: 'BK20260702005', guest: '陈志远', phone: '135****5555', room: '4402', type: '标准大床房', checkIn: '2026-07-04', checkOut: '2026-07-05', nights: 1, amount: 880, deposit: 200, status: 'pending', source: '飞猪', payment: '支付宝', remark: '' },
-        { id: 'BK20260701006', guest: '刘美丽', phone: '133****3333', room: '5508', type: '商务双床房', checkIn: '2026-07-05', checkOut: '2026-07-08', nights: 3, amount: 7200, deposit: 1500, status: 'confirmed', source: '携程', payment: '微信支付', remark: '带小孩' },
-        { id: 'BK20260701007', guest: '周杰瑞', phone: '132****2222', room: '7705', type: '行政套房', checkIn: '2026-07-06', checkOut: '2026-07-07', nights: 1, amount: 5600, deposit: 1000, status: 'cancelled', source: '官网', payment: '-', remark: '客人取消' },
-        { id: 'BK20260701008', guest: '吴小芳', phone: '131****1111', room: '6602', type: '豪华大床房', checkIn: '2026-07-07', checkOut: '2026-07-10', nights: 3, amount: 5040, deposit: 1000, status: 'confirmed', source: '美团', payment: '支付宝', remark: '' },
+        { id:'BK20260702001', guest:'张三丰', phone:'138****8888', room:'8801', type:'总统套房', checkIn:'2026-07-02', checkOut:'2026-07-05', nights:3, amount:38400, status:'checked_in', source:'官网' },
+        { id:'BK20260702002', guest:'李思思', phone:'139****6666', room:'6605', type:'豪华大床房', checkIn:'2026-07-03', checkOut:'2026-07-04', nights:1, amount:1680, status:'confirmed', source:'携程' },
+        { id:'BK20260702003', guest:'王大明', phone:'137****9999', room:'5512', type:'商务双床房', checkIn:'2026-07-01', checkOut:'2026-07-03', nights:2, amount:4800, status:'checked_in', source:'美团' },
+        { id:'BK20260702004', guest:'赵小丽', phone:'136****7777', room:'7708', type:'行政套房', checkIn:'2026-07-02', checkOut:'2026-07-06', nights:4, amount:22400, status:'checked_in', source:'官网' },
+        { id:'BK20260702005', guest:'陈志远', phone:'135****5555', room:'4402', type:'标准大床房', checkIn:'2026-07-04', checkOut:'2026-07-05', nights:1, amount:880, status:'pending', source:'飞猪' },
+        { id:'BK20260701006', guest:'刘美丽', phone:'133****3333', room:'5508', type:'商务双床房', checkIn:'2026-07-05', checkOut:'2026-07-08', nights:3, amount:7200, status:'confirmed', source:'携程' },
+        { id:'BK20260701007', guest:'周杰瑞', phone:'132****2222', room:'7705', type:'行政套房', checkIn:'2026-07-06', checkOut:'2026-07-07', nights:1, amount:5600, status:'cancelled', source:'官网' },
+        { id:'BK20260701008', guest:'吴小芳', phone:'131****1111', room:'6602', type:'豪华大床房', checkIn:'2026-07-07', checkOut:'2026-07-10', nights:3, amount:5040, status:'confirmed', source:'美团' },
       ];
-
-      const statusMap = {
-        checked_in: { label: '已入住', cls: 'badge-info' },
-        confirmed: { label: '已确认', cls: 'badge-success' },
-        pending: { label: '待确认', cls: 'badge-warning' },
-        cancelled: { label: '已取消', cls: 'badge-neutral' },
-      };
-
+      const statusMap = { checked_in:{ label:'已入住', cls:'badge-occupied' }, confirmed:{ label:'已确认', cls:'badge-available' }, pending:{ label:'待确认', cls:'badge-cleaning' }, cancelled:{ label:'已取消', cls:'badge-cancelled' } };
       const filtered = filterStatus === 'all' ? bookings : bookings.filter(b => b.status === filterStatus);
       const totals = useMemo(() => ({
-        all: bookings.length,
+        all: bookings.length, confirmed: bookings.filter(b => b.status === 'confirmed').length,
         checkedIn: bookings.filter(b => b.status === 'checked_in').length,
-        confirmed: bookings.filter(b => b.status === 'confirmed').length,
-        pending: bookings.filter(b => b.status === 'pending').length,
-        revenue: bookings.filter(b => b.status !== 'cancelled').reduce((s, b) => s + b.amount, 0),
+        revenue: bookings.filter(b => b.status !== 'cancelled').reduce((s,b) => s + b.amount, 0),
       }), []);
-
-      const toggleSelectAll = () => {
-        if (selectedIds.size === filtered.length) setSelectedIds(new Set());
-        else setSelectedIds(new Set(filtered.map(b => b.id)));
-      };
-      const toggleSelect = (id) => {
-        const next = new Set(selectedIds);
-        next.has(id) ? next.delete(id) : next.add(id);
-        setSelectedIds(next);
-      };
+      const toggleSelect = id => { const ns = new Set(selected); ns.has(id) ? ns.delete(id) : ns.add(id); setSelected(ns); };
+      const toggleAll = () => { if (selected.size === filtered.length) setSelected(new Set()); else setSelected(new Set(filtered.map(b => b.id))); };
 
       return (
-        <div className="animate-slide-up" style={{ opacity: 0 }}>
-          {/* 统计概览 */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginBottom: 24 }}>
-            {[
-              { label: '全部订单', value: totals.all, color: '#06b6d4' },
-              { label: '已确认', value: totals.confirmed, color: '#10b981' },
-              { label: '已入住', value: totals.checkedIn, color: '#8b5cf6' },
-              { label: '预订金额', value: `¥${totals.revenue.toLocaleString()}`, color: '#f59e0b' },
-            ].map((item, i) => (
-              <div key={i} className="card-raised p-4 animate-slide-up" style={{ animationDelay: `${i*40}ms`, opacity: 0 }}>
-                <div style={{ fontSize: 12, color: '#52525b', marginBottom: 6 }}>{item.label}</div>
-                <div style={{ fontSize: 22, fontWeight: 700, color: item.color }}>{item.value}</div>
+        <div style={{ display:'flex', flexDirection:'column', gap:16 }} className="animate-fade-in-up" style={{ opacity:0 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(140px, 1fr))', gap:10 }}>
+            {[{ label:'全部订单', value:totals.all, color:'#00d4ff', icon:'CalendarCheck' },{ label:'已确认', value:totals.confirmed, color:'#10b981', icon:'Check' },{ label:'已入住', value:totals.checkedIn, color:'#7c3aed', icon:'BedDouble' },{ label:'预订金额', value:`¥${totals.revenue.toLocaleString()}`, color:'#f59e0b', icon:'DollarSign' }].map((item,i) => (
+              <div key={i} className="glass-card p-4 animate-fade-in-up" style={{ animationDelay:`${i*0.05}s`, opacity:0 }}>
+                <div style={{ fontSize:11, color:'#71717a', marginBottom:6 }}>{item.label}</div>
+                <div style={{ fontSize:20, fontWeight:700, color:item.color }}>{item.value}</div>
               </div>
             ))}
           </div>
-
-          {/* 工具栏 */}
-          <div className="card-embedded p-5 animate-slide-up" style={{ animationDelay: '0.08s', opacity: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, flexWrap: 'wrap', gap: 12 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <h3 style={{ fontWeight: 600, fontSize: 15 }}>预订列表</h3>
-                {selectedIds.size > 0 && (
-                  <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                    <span style={{ fontSize: 12, color: '#71717a' }}>已选 {selectedIds.size} 项</span>
-                    <button onClick={() => { window._addToast('批量确认成功', 'success'); setSelectedIds(new Set()); }}
-                      style={{ fontSize: 12, padding: '4px 10px', borderRadius: 6, background: '#10b981', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 500 }}>
-                      批量确认
-                    </button>
-                    <button onClick={() => { window._addToast('批量取消成功', 'error'); setSelectedIds(new Set()); }}
-                      style={{ fontSize: 12, padding: '4px 10px', borderRadius: 6, background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)', cursor: 'pointer' }}>
-                      批量取消
-                    </button>
-                  </div>
-                )}
-              </div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <div style={{ display: 'flex', gap: 4, background: 'rgba(255,255,255,0.03)', borderRadius: 8, padding: 3 }}>
-                  {['all','confirmed','checked_in','pending','cancelled'].map(s => (
-                    <button key={s} onClick={() => setFilterStatus(s)}
-                      style={{ padding: '4px 10px', borderRadius: 6, fontSize: 12, border: 'none', cursor: 'pointer',
-                        background: filterStatus === s ? 'rgba(6,182,212,0.12)' : 'transparent',
-                        color: filterStatus === s ? '#22d3ee' : '#52525b', fontWeight: 500 }}>
-                      {s === 'all' ? '全部' : statusMap[s]?.label}
-                    </button>
-                  ))}
-                </div>
-                <button style={{ padding: '4px 10px', borderRadius: 6, fontSize: 12, border: '1px solid rgba(255,255,255,0.08)',
-                  background: 'transparent', color: '#a1a1aa', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <Icon name="Download" size={13} color="#a1a1aa"/> 导出
+          <div className="glass-card p-5 animate-fade-in-up" style={{ animationDelay:'0.15s', opacity:0 }}>
+            <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14, flexWrap:'wrap', gap:8 }}>
+              <h3 style={{ fontWeight:600, fontSize:15, color:'#e4e4e7' }}>预订列表</h3>
+              <div style={{ display:'flex', gap:4, flexWrap:'wrap' }}>
+                {[{ key:'all', label:'全部' },{ key:'confirmed', label:'已确认' },{ key:'checked_in', label:'已入住' },{ key:'pending', label:'待确认' },{ key:'cancelled', label:'已取消' }].map(s => (
+                  <button key={s.key} onClick={() => setFilterStatus(s.key)}
+                    style={{ padding:'4px 12px', borderRadius:6, fontSize:12, fontWeight:500, border:'none', cursor:'pointer',
+                      background: filterStatus===s.key ? 'rgba(0,212,255,0.1)' : 'transparent', color: filterStatus===s.key ? '#00d4ff' : '#71717a' }}>
+                    {s.label}
+                  </button>
+                ))}
+                <button style={{ padding:'4px 12px', borderRadius:6, fontSize:12, fontWeight:500, border:'none', cursor:'pointer', background:'transparent', color:'#71717a', display:'flex', alignItems:'center', gap:6 }}>
+                  <Icon name="Download" size={12} color="#71717a"/> 导出
                 </button>
               </div>
             </div>
-
-            {/* 预订表格 */}
-            <div style={{ overflowX: 'auto' }}>
-              <table className="data-table" style={{ width: '100%' }}>
+            <div style={{ overflowX:'auto' }}>
+              <table className="data-table" style={{ width:'100%' }}>
                 <thead>
                   <tr>
-                    <th style={{ textAlign: 'center', padding: '10px 12px', borderRadius: '8px 0 0 8px', width: 40 }}>
-                      <input type="checkbox" className="custom-checkbox" checked={selectedIds.size === filtered.length && filtered.length > 0}
-                        onChange={toggleSelectAll}/>
-                    </th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>订单号</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>客人</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>房号/房型</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>入住 - 离店</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>晚/金额</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>来源</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>状态</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px', borderRadius: '0 8px 8px 0' }}/>
+                    <th style={{ padding:'10px 10px', width:32 }}><input type="checkbox" className="custom-checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={toggleAll}/></th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>订单号</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>客人</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>房号/房型</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>入住 - 离店</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>晚/金额</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>来源</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>状态</th>
+                    <th style={{ padding:'10px 10px', width:24 }}></th>
                   </tr>
                 </thead>
                 <tbody>
-                  {filtered.map((b, i) => {
-                    const sm = statusMap[b.status];
-                    const isExpanded = expandedRow === b.id;
-                    return (
-                      <React.Fragment key={i}>
-                        <tr onClick={() => setExpandedRow(isExpanded ? null : b.id)} style={{ cursor: 'pointer' }}>
-                          <td style={{ textAlign: 'center', padding: '12px 12px' }} onClick={e => e.stopPropagation()}>
-                            <input type="checkbox" className="custom-checkbox" checked={selectedIds.has(b.id)} onChange={() => toggleSelect(b.id)}/>
-                          </td>
-                          <td style={{ padding: '12px 16px', fontFamily: 'monospace', fontSize: 12, color: '#22d3ee', fontWeight: 500 }}>{b.id}</td>
-                          <td style={{ padding: '12px 16px' }}>
-                            <div style={{ fontSize: 13, fontWeight: 500 }}>{b.guest}</div>
-                            <div style={{ fontSize: 11, color: '#52525b' }}>{b.phone}</div>
-                          </td>
-                          <td style={{ padding: '12px 16px' }}>
-                            <div style={{ fontSize: 13, fontFamily: 'monospace', color: '#a1a1aa' }}>{b.room}</div>
-                            <div style={{ fontSize: 11, color: '#52525b' }}>{b.type}</div>
-                          </td>
-                          <td style={{ padding: '12px 16px', fontSize: 13, color: '#a1a1aa' }}>{b.checkIn} → {b.checkOut}</td>
-                          <td style={{ padding: '12px 16px' }}>
-                            <div style={{ fontSize: 13, color: '#a1a1aa' }}>{b.nights}晚</div>
-                            <div style={{ fontSize: 13, fontWeight: 600 }}>¥{b.amount.toLocaleString()}</div>
-                          </td>
-                          <td style={{ padding: '12px 16px' }}>
-                            <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 4, background: 'rgba(255,255,255,0.03)', color: '#71717a' }}>{b.source}</span>
-                          </td>
-                          <td style={{ padding: '12px 16px' }}>
-                            <span className={sm.cls} style={{ fontSize: 11, padding: '3px 8px', borderRadius: 6, fontWeight: 500 }}>{sm.label}</span>
-                          </td>
-                          <td style={{ padding: '12px 16px' }}>
-                            <Icon name={isExpanded ? 'ChevronDown' : 'ChevronRight'} size={14} color="#52525b"/>
-                          </td>
-                        </tr>
-                        {isExpanded && (
-                          <tr>
-                            <td colSpan={10} style={{ padding: '0 16px 16px' }}>
-                              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12,
-                                background: 'rgba(255,255,255,0.015)', borderRadius: 8, padding: 16, marginLeft: 50 }}>
-                                <div><div style={{ fontSize: 10, color: '#52525b', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>押金</div><div style={{ fontWeight: 600, fontSize: 14 }}>¥{b.deposit.toLocaleString()}</div></div>
-                                <div><div style={{ fontSize: 10, color: '#52525b', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>支付方式</div><div style={{ fontSize: 14, color: '#a1a1aa' }}>{b.payment}</div></div>
-                                <div><div style={{ fontSize: 10, color: '#52525b', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>渠道来源</div><div style={{ fontSize: 14, color: '#a1a1aa' }}>{b.source}</div></div>
-                                <div><div style={{ fontSize: 10, color: '#52525b', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>备注</div><div style={{ fontSize: 14, color: '#a1a1aa' }}>{b.remark || '无'}</div></div>
-                              </div>
-                            </td>
-                          </tr>
-                        )}
-                      </React.Fragment>
-                    );
-                  })}
+                  {filtered.map((b,i) => { const sm = statusMap[b.status]; return (
+                    <tr key={i} style={{ cursor:'pointer' }} onClick={() => setExpanded(expanded === b.id ? null : b.id)}>
+                      <td style={{ padding:'10px 10px' }} onClick={e => e.stopPropagation()}><input type="checkbox" className="custom-checkbox" checked={selected.has(b.id)} onChange={() => toggleSelect(b.id)}/></td>
+                      <td style={{ padding:'10px 12px' }}><span style={{ fontSize:12, fontFamily:'monospace', color:'#22d3ee' }}>{b.id}</span></td>
+                      <td style={{ padding:'10px 12px' }}>
+                        <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                          <div style={{ width:24, height:24, borderRadius:'50%', background:`hsl(${i*50+200}, 50%, 35%)`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, fontWeight:600, color:'white' }}>{b.guest[0]}</div>
+                          <div>
+                            <div style={{ fontSize:12, fontWeight:500 }}>{b.guest}</div>
+                            <div style={{ fontSize:10, color:'#52525b' }}>{b.phone}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td style={{ padding:'10px 12px' }}>
+                        <div style={{ fontSize:12, fontFamily:'monospace' }}>{b.room}</div>
+                        <div style={{ fontSize:10, color:'#52525b' }}>{b.type}</div>
+                      </td>
+                      <td style={{ padding:'10px 12px', fontSize:11, color:'#a1a1aa' }}>{b.checkIn} → {b.checkOut}</td>
+                      <td style={{ padding:'10px 12px' }}>
+                        <div style={{ fontSize:11, color:'#a1a1aa' }}>{b.nights}晚</div>
+                        <div style={{ fontSize:13, fontWeight:600 }}>¥{b.amount.toLocaleString()}</div>
+                      </td>
+                      <td style={{ padding:'10px 12px' }}><span style={{ fontSize:11, padding:'2px 8px', borderRadius:4, background:'rgba(255,255,255,0.04)', color:'#a1a1aa' }}>{b.source}</span></td>
+                      <td style={{ padding:'10px 12px' }}><span className={sm.cls} style={{ fontSize:10, padding:'2px 8px', borderRadius:6 }}>{sm.label}</span></td>
+                      <td style={{ padding:'10px 10px' }}><Icon name="ChevronRight" size={14} color="#52525b" style={{ transform: expanded===b.id ? 'rotate(90deg)' : 'none', transition:'transform 0.2s' }}/></td>
+                    </tr>
+                  );})}
                 </tbody>
               </table>
             </div>
@@ -1257,163 +1554,87 @@
     const GuestManagement = () => {
       const [search, setSearch] = useState('');
       const guests = [
-        { name: '张三丰', phone: '138****8888', email: 'zhangsf@email.com', level: '钻石会员', visits: 28, total: 356000, lastVisit: '2026-07-02', tags: ['VIP','商务'], totalNights: 86 },
-        { name: '李思思', phone: '139****6666', email: 'liss@email.com', level: '金卡会员', visits: 15, total: 52000, lastVisit: '2026-07-03', tags: ['旅游'], totalNights: 22 },
-        { name: '王大明', phone: '137****9999', email: 'wangdm@email.com', level: '银卡会员', visits: 8, total: 19200, lastVisit: '2026-07-01', tags: ['商务'], totalNights: 12 },
-        { name: '赵小丽', phone: '136****7777', email: 'zhaoxl@email.com', level: '钻石会员', visits: 35, total: 480000, lastVisit: '2026-07-02', tags: ['VIP','家庭'], totalNights: 108 },
-        { name: '陈志远', phone: '135****5555', email: 'chenzy@email.com', level: '普通会员', visits: 3, total: 2640, lastVisit: '2026-07-04', tags: ['新客户'], totalNights: 3 },
-        { name: '刘美丽', phone: '133****3333', email: 'liuml@email.com', level: '金卡会员', visits: 12, total: 86000, lastVisit: '2026-07-05', tags: ['旅游','家庭'], totalNights: 32 },
-        { name: '周杰瑞', phone: '132****2222', email: 'zhoujr@email.com', level: '银卡会员', visits: 6, total: 33600, lastVisit: '2026-07-06', tags: ['商务'], totalNights: 8 },
-        { name: '吴小芳', phone: '131****1111', email: 'wuxf@email.com', level: '普通会员', visits: 2, total: 5040, lastVisit: '2026-07-07', tags: ['新客户'], totalNights: 2 },
+        { name:'张三丰', phone:'138****8888', email:'zhangsf@email.com', level:'钻石会员', visits:28, total:356000, lastVisit:'2026-07-02', tags:['VIP','商务'] },
+        { name:'李思思', phone:'139****6666', email:'liss@email.com', level:'金卡会员', visits:15, total:52000, lastVisit:'2026-07-03', tags:['旅游'] },
+        { name:'王大明', phone:'137****9999', email:'wangdm@email.com', level:'银卡会员', visits:8, total:19200, lastVisit:'2026-07-01', tags:['商务'] },
+        { name:'赵小丽', phone:'136****7777', email:'zhaoxl@email.com', level:'钻石会员', visits:35, total:480000, lastVisit:'2026-07-02', tags:['VIP','家庭'] },
+        { name:'陈志远', phone:'135****5555', email:'chenzy@email.com', level:'普通会员', visits:3, total:2640, lastVisit:'2026-07-04', tags:['新客户'] },
+        { name:'刘美丽', phone:'133****3333', email:'liuml@email.com', level:'金卡会员', visits:12, total:86000, lastVisit:'2026-07-05', tags:['旅游','家庭'] },
+        { name:'周杰瑞', phone:'132****2222', email:'zhoujr@email.com', level:'银卡会员', visits:6, total:33600, lastVisit:'2026-07-06', tags:['商务'] },
+        { name:'吴小芳', phone:'131****1111', email:'wuxf@email.com', level:'普通会员', visits:2, total:5040, lastVisit:'2026-07-07', tags:['新客户'] },
       ];
-
-      const levelConfig = {
-        '钻石会员': { bg: 'rgba(6,182,212,0.1)', text: '#22d3ee', border: 'rgba(6,182,212,0.15)', icon: 'Star' },
-        '金卡会员': { bg: 'rgba(251,191,36,0.1)', text: '#fbbf24', border: 'rgba(251,191,36,0.15)', icon: 'Star' },
-        '银卡会员': { bg: 'rgba(161,161,170,0.08)', text: '#a1a1aa', border: 'rgba(161,161,170,0.12)', icon: 'Star' },
-        '普通会员': { bg: 'rgba(255,255,255,0.03)', text: '#71717a', border: 'rgba(255,255,255,0.06)', icon: 'User' },
+      const levelColor = {
+        '钻石会员':{ bg:'rgba(0,212,255,0.12)', text:'#00d4ff', border:'rgba(0,212,255,0.2)' },
+        '金卡会员':{ bg:'rgba(251,191,36,0.12)', text:'#fbbf24', border:'rgba(251,191,36,0.2)' },
+        '银卡会员':{ bg:'rgba(156,163,175,0.12)', text:'#9ca3af', border:'rgba(156,163,175,0.2)' },
+        '普通会员':{ bg:'rgba(255,255,255,0.05)', text:'#9aa0a6', border:'rgba(255,255,255,0.08)' },
       };
 
-      const levelDist = { '钻石会员': 86, '金卡会员': 245, '银卡会员': 412, '普通会员': 543 };
-      const channels = [
-        { name: '官网预订', count: 486, pct: 38 },
-        { name: '携程', count: 320, pct: 25 },
-        { name: '美团', count: 245, pct: 19 },
-        { name: '飞猪', count: 138, pct: 11 },
-        { name: 'Walk-in', count: 97, pct: 7 },
-      ];
-
       return (
-        <div className="animate-slide-up" style={{ opacity: 0 }}>
-          {/* 统计卡片 */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginBottom: 24 }}>
-            {[
-              { label: '会员总数', value: '1,286', icon: 'Users', color: '#06b6d4', sub: '活跃 392' },
-              { label: '本月新增', value: '48', icon: 'Plus', color: '#10b981', sub: '较上月 +12' },
-              { label: '活跃客户', value: '392', icon: 'Activity', color: '#8b5cf6', sub: '本月有入住记录' },
-              { label: '复购率', value: '64.8%', icon: 'RefreshCw', color: '#f59e0b', sub: '同比 +2.1%' },
-            ].map((item, i) => (
-              <div key={i} className="card-raised p-4 animate-slide-up flex items-center gap-4" style={{ animationDelay: `${i*40}ms`, opacity: 0 }}>
-                <div style={{ width: 42, height: 42, borderRadius: 10, background: `${item.color}18`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Icon name={item.icon} size={20} color={item.color}/>
-                </div>
+        <div style={{ display:'flex', flexDirection:'column', gap:16 }} className="animate-fade-in-up" style={{ opacity:0 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(150px, 1fr))', gap:10 }}>
+            {[{ label:'会员总数', value:'1,286', icon:'Users', color:'#00d4ff' },{ label:'本月新增', value:'48', icon:'Plus', color:'#10b981' },{ label:'活跃客户', value:'392', icon:'Activity', color:'#7c3aed' },{ label:'复购率', value:'64.8%', icon:'RefreshCw', color:'#f59e0b' }].map((item,i) => (
+              <div key={i} className="glass-card p-4 animate-fade-in-up" style={{ animationDelay:`${i*0.05}s`, opacity:0, display:'flex', alignItems:'center', gap:10 }}>
+                <div style={{ padding:10, borderRadius:8, background:`${item.color}15` }}><Icon name={item.icon} size={20} color={item.color}/></div>
                 <div>
-                  <div style={{ fontSize: 12, color: '#52525b' }}>{item.label}</div>
-                  <div style={{ fontSize: 22, fontWeight: 700 }}>{item.value}</div>
-                  <div style={{ fontSize: 11, color: '#52525b', marginTop: 2 }}>{item.sub}</div>
+                  <div style={{ fontSize:11, color:'#71717a' }}>{item.label}</div>
+                  <div style={{ fontSize:20, fontWeight:700, color:'#e4e4e7' }}>{item.value}</div>
                 </div>
               </div>
             ))}
           </div>
-
-          {/* 会员分布 + 渠道来源 */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
-            <div className="card-embedded p-5 animate-slide-up" style={{ animationDelay: '0.08s', opacity: 0 }}>
-              <h3 style={{ fontWeight: 600, fontSize: 15, marginBottom: 16 }}>会员等级分布</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {Object.entries(levelDist).map(([level, count]) => {
-                  const pct = Math.round((count / 1286) * 100);
-                  const lc = levelConfig[level];
-                  return (
-                    <div key={level} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, width: 90 }}>
-                        <Icon name={lc.icon} size={12} color={lc.text}/>
-                        <span style={{ fontSize: 13, color: '#a1a1aa' }}>{level}</span>
-                      </div>
-                      <div style={{ flex: 1, height: 6, borderRadius: 3, background: 'rgba(255,255,255,0.04)', overflow: 'hidden' }}>
-                        <div className="animate-slide-up" style={{ height: '100%', borderRadius: 3, background: lc.text, width: `${pct}%`, transition: 'width 1s ease-out' }}/>
-                      </div>
-                      <span style={{ fontSize: 12, fontWeight: 600, color: '#d4d4d8', width: 50, textAlign: 'right' }}>{count}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="card-embedded p-5 animate-slide-up" style={{ animationDelay: '0.12s', opacity: 0 }}>
-              <h3 style={{ fontWeight: 600, fontSize: 15, marginBottom: 16 }}>客户来源渠道</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {channels.map((ch, i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <span style={{ fontSize: 13, color: '#a1a1aa', width: 80 }}>{ch.name}</span>
-                    <div style={{ flex: 1, height: 6, borderRadius: 3, background: 'rgba(255,255,255,0.04)', overflow: 'hidden' }}>
-                      <div style={{ height: '100%', borderRadius: 3,
-                        background: `linear-gradient(90deg, ${['#06b6d4','#10b981','#8b5cf6','#f59e0b','#a1a1aa'][i]}, ${['#06b6d4','#10b981','#8b5cf6','#f59e0b','#a1a1aa'][i]}88)`,
-                        width: `${ch.pct}%`, transition: 'width 1s ease-out' }}/>
-                    </div>
-                    <span style={{ fontSize: 12, fontWeight: 600, color: '#d4d4d8', width: 50, textAlign: 'right' }}>{ch.count}</span>
-                    <span style={{ fontSize: 11, color: '#52525b', width: 36, textAlign: 'right' }}>{ch.pct}%</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* 客户列表 */}
-          <div className="card-embedded p-5 animate-slide-up" style={{ animationDelay: '0.16s', opacity: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-              <h3 style={{ fontWeight: 600, fontSize: 15 }}>客户列表</h3>
-              <div style={{ position: 'relative' }}>
-                <Icon name="Search" size={14} color="#52525b" style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)' }}/>
-                <input type="text" placeholder="搜索客户姓名或电话..."
-                  value={search} onChange={e => setSearch(e.target.value)}
-                  style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 8,
-                    padding: '7px 12px 7px 32px', fontSize: 13, color: '#d4d4d8', width: 220,
-                    outline: 'none', transition: 'border-color 0.15s' }}
-                  onFocus={e => e.target.style.borderColor = 'rgba(6,182,212,0.3)'}
+          <div className="glass-card p-5 animate-fade-in-up" style={{ animationDelay:'0.10s', opacity:0 }}>
+            <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14 }}>
+              <h3 style={{ fontWeight:600, fontSize:15, color:'#e4e4e7' }}>客户列表</h3>
+              <div style={{ position:'relative' }}>
+                <div style={{ position:'absolute', left:10, top:'50%', transform:'translateY(-50%)' }}><Icon name="Search" size={14} color="#71717a"/></div>
+                <input type="text" placeholder="搜索客户..." value={search} onChange={e => setSearch(e.target.value)}
+                  style={{ background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.06)', borderRadius:8,
+                    padding:'8px 10px 8px 32px', fontSize:12, color:'#e4e4e7', outline:'none', width:180,
+                    transition:'border-color 0.2s' }}
+                  onFocus={e => e.target.style.borderColor = 'rgba(0,212,255,0.3)'}
                   onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.06)'}/>
               </div>
             </div>
-            <div style={{ overflowX: 'auto' }}>
-              <table className="data-table" style={{ width: '100%' }}>
+            <div style={{ overflowX:'auto' }}>
+              <table className="data-table" style={{ width:'100%' }}>
                 <thead>
                   <tr>
-                    <th style={{ textAlign: 'left', padding: '10px 16px', borderRadius: '8px 0 0 8px' }}>客户</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>联系方式</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>会员等级</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>入住次数</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>累计间夜</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>累计消费</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px' }}>最近入住</th>
-                    <th style={{ textAlign: 'left', padding: '10px 16px', borderRadius: '0 8px 8px 0' }}>标签</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>客户</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>联系方式</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>会员等级</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>入住次数</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>累计消费</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>最近入住</th>
+                    <th style={{ textAlign:'left', padding:'10px 12px' }}>标签</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {guests.filter(g => g.name.includes(search) || g.phone.includes(search)).map((g, i) => {
-                    const lc = levelConfig[g.level];
-                    return (
-                      <tr key={i} style={{ cursor: 'pointer' }}>
-                        <td style={{ padding: '12px 16px' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                            <div style={{ width: 30, height: 30, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                              fontSize: 12, fontWeight: 600, background: `hsl(${i*40+200},40%,28%)`, color: '#e4e4e7' }}>
-                              {g.name[0]}
-                            </div>
-                            <span style={{ fontWeight: 500, fontSize: 13 }}>{g.name}</span>
-                          </div>
-                        </td>
-                        <td style={{ padding: '12px 16px' }}>
-                          <div style={{ fontSize: 13, color: '#a1a1aa' }}>{g.phone}</div>
-                          <div style={{ fontSize: 11, color: '#52525b' }}>{g.email}</div>
-                        </td>
-                        <td style={{ padding: '12px 16px' }}>
-                          <span style={{ fontSize: 11, padding: '4px 10px', borderRadius: 6, fontWeight: 500, background: lc.bg, color: lc.text, border: `1px solid ${lc.border}` }}>
-                            {g.level}
-                          </span>
-                        </td>
-                        <td style={{ padding: '12px 16px', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}>{g.visits}次</td>
-                        <td style={{ padding: '12px 16px', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}>{g.totalNights}晚</td>
-                        <td style={{ padding: '12px 16px', fontWeight: 600, fontSize: 13 }}>¥{g.total.toLocaleString()}</td>
-                        <td style={{ padding: '12px 16px', fontSize: 13, color: '#a1a1aa' }}>{g.lastVisit}</td>
-                        <td style={{ padding: '12px 16px' }}>
-                          <div style={{ display: 'flex', gap: 4 }}>
-                            {g.tags.map(tag => (
-                              <span key={tag} style={{ fontSize: 10, padding: '2px 7px', borderRadius: 4, background: 'rgba(255,255,255,0.03)', color: '#71717a' }}>{tag}</span>
-                            ))}
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
+                  {guests.filter(g => g.name.includes(search) || g.phone.includes(search)).map((g,i) => { const lc = levelColor[g.level]; return (
+                    <tr key={i}>
+                      <td style={{ padding:'10px 12px' }}>
+                        <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                          <div style={{ width:28, height:28, borderRadius:'50%', background:`hsl(${i*40+200}, 50%, 35%)`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, fontWeight:600, color:'white' }}>{g.name[0]}</div>
+                          <span style={{ fontSize:13, fontWeight:500 }}>{g.name}</span>
+                        </div>
+                      </td>
+                      <td style={{ padding:'10px 12px' }}>
+                        <div style={{ fontSize:12, color:'#a1a1aa' }}>{g.phone}</div>
+                        <div style={{ fontSize:10, color:'#52525b' }}>{g.email}</div>
+                      </td>
+                      <td style={{ padding:'10px 12px' }}>
+                        <span style={{ fontSize:11, padding:'3px 10px', borderRadius:12, background:lc.bg, color:lc.text, border:`1px solid ${lc.border}` }}>{g.level}</span>
+                      </td>
+                      <td style={{ padding:'10px 12px', fontSize:13, color:'#a1a1aa' }}>{g.visits}次</td>
+                      <td style={{ padding:'10px 12px', fontSize:13, fontWeight:600 }}>¥{g.total.toLocaleString()}</td>
+                      <td style={{ padding:'10px 12px', fontSize:12, color:'#a1a1aa' }}>{g.lastVisit}</td>
+                      <td style={{ padding:'10px 12px' }}>
+                        <div style={{ display:'flex', gap:4 }}>
+                          {g.tags.map(tag => <span key={tag} style={{ fontSize:10, padding:'2px 8px', borderRadius:4, background:'rgba(255,255,255,0.04)', color:'#71717a' }}>{tag}</span>)}
+                        </div>
+                      </td>
+                    </tr>
+                  );})}
                 </tbody>
               </table>
             </div>
@@ -1424,149 +1645,94 @@
 
     // ==================== 数据分析 ====================
     const Analytics = () => {
-      const [yoyMode, setYoyMode] = useState(false);
       const monthlyData = [
-        { month: '1月', revenue: 85, occupancy: 72, bookings: 210 },
-        { month: '2月', revenue: 72, occupancy: 65, bookings: 185 },
-        { month: '3月', revenue: 92, occupancy: 78, bookings: 240 },
-        { month: '4月', revenue: 88, occupancy: 75, bookings: 228 },
-        { month: '5月', revenue: 95, occupancy: 82, bookings: 260 },
-        { month: '6月', revenue: 98, occupancy: 85, bookings: 275 },
-        { month: '7月', revenue: 100, occupancy: 93, bookings: 290 },
+        { month:'1月', revenue:85, occupancy:72, bookings:210 },
+        { month:'2月', revenue:72, occupancy:65, bookings:185 },
+        { month:'3月', revenue:92, occupancy:78, bookings:240 },
+        { month:'4月', revenue:88, occupancy:75, bookings:228 },
+        { month:'5月', revenue:95, occupancy:82, bookings:260 },
+        { month:'6月', revenue:98, occupancy:85, bookings:275 },
+        { month:'7月', revenue:100, occupancy:93, bookings:290 },
       ];
-      const yoyData = [
-        { month: '1月', revenue: 78, occupancy: 68, bookings: 195 },
-        { month: '2月', revenue: 65, occupancy: 60, bookings: 170 },
-        { month: '3月', revenue: 85, occupancy: 73, bookings: 225 },
-        { month: '4月', revenue: 82, occupancy: 70, bookings: 212 },
-        { month: '5月', revenue: 88, occupancy: 77, bookings: 245 },
-        { month: '6月', revenue: 92, occupancy: 80, bookings: 260 },
-        { month: '7月', revenue: 93, occupancy: 85, bookings: 270 },
-      ];
-      const data = yoyMode ? yoyData : monthlyData;
-
       const roomPopularity = [
-        { type: '标准大床房', count: 486, revenue: 427680, pct: 32 },
-        { type: '商务双床房', count: 320, revenue: 768000, pct: 21 },
-        { type: '豪华大床房', count: 285, revenue: 478800, pct: 19 },
-        { type: '行政套房', count: 210, revenue: 1176000, pct: 14 },
-        { type: '总统套房', count: 120, revenue: 1536000, pct: 8 },
-        { type: '经济单人间', count: 95, revenue: 45600, pct: 6 },
+        { type:'标准大床房', count:486, revenue:427680, pct:32 },
+        { type:'商务双床房', count:320, revenue:768000, pct:21 },
+        { type:'豪华大床房', count:285, revenue:478800, pct:19 },
+        { type:'行政套房', count:210, revenue:1176000, pct:14 },
+        { type:'总统套房', count:120, revenue:1536000, pct:8 },
+        { type:'经济单人间', count:95, revenue:45600, pct:6 },
       ];
-
-      // 热力日历数据 (30天入住率)
-      const heatData = useMemo(() => Array.from({length: 30}, () => Math.floor(Math.random() * 40 + 55)), []);
-      const heatColor = (val) => {
-        if (val >= 90) return '#06b6d4';
-        if (val >= 80) return '#0891b2';
-        if (val >= 70) return '#0e7490';
-        if (val >= 60) return '#155e75';
-        return '#164e63';
-      };
-
       const maxRev = Math.max(...monthlyData.map(d => d.revenue));
-      const ChartBar = ({ value, max, color, label, sub }) => (
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-          <div style={{ width: '100%', maxWidth: 36, height: 140, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-            <div style={{ width: '100%', borderRadius: '4px 4px 0 0', transition: 'all 0.4s ease-out',
-              height: `${(value/max)*100}%`, background: `linear-gradient(180deg, ${color}, ${color}44)` }}
-              onMouseEnter={e => { e.target.style.opacity = 0.8; e.target.style.transform = 'scaleX(1.15)'; }}
-              onMouseLeave={e => { e.target.style.opacity = 1; e.target.style.transform = 'scaleX(1)'; }}>
-            </div>
-          </div>
-          <span style={{ fontSize: 10, color: '#52525b', fontWeight: 500 }}>{label}</span>
-        </div>
-      );
+      const barColors = ['#00d4ff','#10b981','#7c3aed','#f59e0b','#ef4444','#9ca3af'];
 
       return (
-        <div className="animate-slide-up" style={{ opacity: 0 }}>
-          {/* 今日实时数据 */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginBottom: 24 }}>
-            {[
-              { label: '当前入住', value: '186间', icon: 'Hotel', color: '#22d3ee', live: true },
-              { label: '今日预计离店', value: '24间', icon: 'LogOut', color: '#f59e0b' },
-              { label: '今日预计到店', value: '32间', icon: 'ArrowUpRight', color: '#10b981' },
-              { label: '今日已入住', value: '28间', icon: 'Check', color: '#8b5cf6' },
-            ].map((item, i) => (
-              <div key={i} className="card-raised p-4 animate-slide-up" style={{ animationDelay: `${i*40}ms`, opacity: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-                  <Icon name={item.icon} size={16} color={item.color}/>
-                  <span style={{ fontSize: 12, color: '#71717a' }}>{item.label}</span>
-                  {item.live && <span className="animate-breathe" style={{ width: 7, height: 7, borderRadius: '50%', background: '#22d3ee', marginLeft: 'auto' }}/>}
-                </div>
-                <div style={{ fontSize: 24, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{item.value}</div>
-              </div>
-            ))}
-          </div>
-
-          {/* 图表区 */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
-            <div className="card-embedded p-5 animate-slide-up" style={{ animationDelay: '0.08s', opacity: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
-                <div>
-                  <h3 style={{ fontWeight: 600, fontSize: 15 }}>月度营收</h3>
-                  <p style={{ fontSize: 12, color: '#52525b', marginTop: 2 }}>{yoyMode ? '2025' : '2026'}年月营收统计（万元）</p>
-                </div>
-                <button onClick={() => setYoyMode(!yoyMode)}
-                  style={{ padding: '4px 10px', borderRadius: 6, fontSize: 12, border: '1px solid rgba(255,255,255,0.08)',
-                    background: yoyMode ? 'rgba(6,182,212,0.1)' : 'transparent', color: yoyMode ? '#22d3ee' : '#71717a', cursor: 'pointer' }}>
-                  {yoyMode ? '同比 2025' : '当前 2026'}
-                </button>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, height: 180, padding: '0 8px' }}>
-                {data.map((d, i) => (
-                  <ChartBar key={i} value={d.revenue} max={maxRev} color="#06b6d4" label={d.month} sub={`¥${d.revenue}万`}/>
-                ))}
+        <div style={{ display:'flex', flexDirection:'column', gap:16 }} className="animate-fade-in-up" style={{ opacity:0 }}>
+          {/* 热力日历 */}
+          <div className="glass-card p-5 animate-fade-in-up" style={{ animationDelay:'0.05s', opacity:0 }}>
+            <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14 }}>
+              <div>
+                <h3 style={{ fontWeight:600, fontSize:15, color:'#e4e4e7' }}>本月入住热力图</h3>
+                <p style={{ fontSize:11, color:'#71717a', marginTop:2 }}>过去 30 天每日入住统计</p>
               </div>
             </div>
-            <div className="card-embedded p-5 animate-slide-up" style={{ animationDelay: '0.12s', opacity: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
-                <div>
-                  <h3 style={{ fontWeight: 600, fontSize: 15 }}>月度入住率</h3>
-                  <p style={{ fontSize: 12, color: '#52525b', marginTop: 2 }}>{yoyMode ? '2025' : '2026'}年月入住率趋势</p>
-                </div>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, height: 180, padding: '0 8px' }}>
-                {data.map((d, i) => (
-                  <ChartBar key={i} value={d.occupancy} max={100} color="#8b5cf6" label={d.month} sub={`${d.occupancy}%`}/>
-                ))}
-              </div>
+            <div style={{ display:'flex', gap:2 }}>
+              {Array.from({length:30}, (_, i) => {
+                const v = [8,12,6,10,14,15,11,9,7,13,16,18,14,15,8,20,22,19,17,13,5,10,9,12,8,7,11,14,16,18][i];
+                const alpha = 0.08 + (v / 22) * 0.7;
+                return <div key={i} className="heat-cell"
+                  style={{ background:`rgba(0,212,255,${alpha})`, width:14, height:14, borderRadius:3, flex:1 }}></div>;
+              })}
+            </div>
+            <div style={{ display:'flex', justifyContent:'space-between', marginTop:4, fontSize:10, color:'#52525b' }}>
+              <span>7月1日</span><span>7月30日</span>
             </div>
           </div>
 
-          {/* 热力日历 + 房型排行 */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-            <div className="card-embedded p-5 animate-slide-up" style={{ animationDelay: '0.16s', opacity: 0 }}>
-              <h3 style={{ fontWeight: 600, fontSize: 15, marginBottom: 16 }}>30天入住率热力图</h3>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                {heatData.map((val, i) => (
-                  <Tooltip key={i} text={`7月${i+1}日 · 入住率 ${val}%`}>
-                    <div className="heat-cell" style={{ background: heatColor(val) }}/>
-                  </Tooltip>
-                ))}
+          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:14 }}>
+            {/* 月度营收 */}
+            <div className="glass-card p-5 animate-fade-in-up" style={{ animationDelay:'0.10s', opacity:0 }}>
+              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16 }}>
+                <div>
+                  <h3 style={{ fontWeight:600, fontSize:15, color:'#e4e4e7' }}>月度营收趋势</h3>
+                  <p style={{ fontSize:11, color:'#71717a', marginTop:2 }}>2026年度月营收统计（万元）</p>
+                </div>
+                <Icon name="BarChart3" size={18} color="#00d4ff"/>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 12, marginTop: 12 }}>
-                <span style={{ fontSize: 10, color: '#52525b' }}>低</span>
-                {['#164e63','#155e75','#0e7490','#0891b2','#06b6d4'].map(c => (
-                  <div key={c} style={{ width: 12, height: 12, borderRadius: 3, background: c }}/>
-                ))}
-                <span style={{ fontSize: 10, color: '#52525b' }}>高</span>
+              <Canvas3DBars data={monthlyData.map(d => d.revenue)} colors={['#00d4ff']} height={150} />
+            </div>
+
+            {/* 月度入住率 */}
+            <div className="glass-card p-5 animate-fade-in-up" style={{ animationDelay:'0.15s', opacity:0 }}>
+              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16 }}>
+                <div>
+                  <h3 style={{ fontWeight:600, fontSize:15, color:'#e4e4e7' }}>月度入住率</h3>
+                  <p style={{ fontSize:11, color:'#71717a', marginTop:2 }}>2026年月度入住率趋势</p>
+                </div>
+                <Icon name="TrendingUp" size={18} color="#7c3aed"/>
+              </div>
+              <Canvas3DBars data={monthlyData.map(d => d.occupancy)} colors={['#7c3aed']} height={150} />
+            </div>
+          </div>
+
+          {/* 房型热度排行 */}
+          <div className="glass-card p-5 animate-fade-in-up" style={{ animationDelay:'0.20s', opacity:0 }}>
+            <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14 }}>
+              <div>
+                <h3 style={{ fontWeight:600, fontSize:15, color:'#e4e4e7' }}>房型热度排行</h3>
+                <p style={{ fontSize:11, color:'#71717a', marginTop:2 }}>按订单数量排名</p>
               </div>
             </div>
-            <div className="card-embedded p-5 animate-slide-up" style={{ animationDelay: '0.2s', opacity: 0 }}>
-              <h3 style={{ fontWeight: 600, fontSize: 15, marginBottom: 16 }}>房型热度排行</h3>
-              {roomPopularity.map((r, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-                  <div style={{ width: 24, textAlign: 'right', fontSize: 12, fontFamily: 'monospace', color: '#52525b' }}>#{i+1}</div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                      <span style={{ fontSize: 13, color: '#a1a1aa', fontWeight: 500 }}>{r.type}</span>
-                      <span style={{ fontSize: 11, color: '#52525b' }}>{r.count}单 · ¥{r.revenue.toLocaleString()}</span>
+            <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
+              {roomPopularity.map((r,i) => (
+                <div key={i} style={{ display:'flex', alignItems:'center', gap:12 }}>
+                  <div style={{ width:24, textAlign:'right', fontFamily:'monospace', fontSize:13, color:'#52525b' }}>#{i+1}</div>
+                  <div style={{ flex:1 }}>
+                    <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:4 }}>
+                      <span style={{ fontSize:13, fontWeight:500, color:'#e4e4e7' }}>{r.type}</span>
+                      <span style={{ fontSize:11, color:'#52525b' }}>{r.count}单 · ¥{r.revenue.toLocaleString()}</span>
                     </div>
-                    <div style={{ height: 5, borderRadius: 3, background: 'rgba(255,255,255,0.04)', overflow: 'hidden' }}>
-                      <div style={{ height: '100%', borderRadius: 3,
-                        background: `linear-gradient(90deg, ${['#06b6d4','#10b981','#8b5cf6','#f59e0b','#f87171','#a1a1aa'][i]}, ${['#06b6d4','#10b981','#8b5cf6','#f59e0b','#f87171','#a1a1aa'][i]}88)`,
-                        width: `${r.pct}%`, transition: 'width 1.2s ease-out' }}/>
+                    <div style={{ height:6, borderRadius:3, background:'rgba(255,255,255,0.04)', overflow:'hidden' }}>
+                      <div className="progress-glow" style={{ height:'100%', borderRadius:3, width:`${r.pct}%`, transition:'width 1.2s ease-out' }}/>
                     </div>
                   </div>
                 </div>
@@ -1577,44 +1743,74 @@
       );
     };
 
-    // ==================== 根组件 ====================
+    // ==================== APP 根组件 ====================
     const App = () => {
       const [activeTab, setActiveTab] = useState('dashboard');
+      const [loading, setLoading] = useState(true);
+      const [transitioning, setTransitioning] = useState(false);
+      const [transitionKey, setTransitionKey] = useState(0);
+
+      useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 400);
+        return () => clearTimeout(timer);
+      }, []);
+
+      const handleTabChange = useCallback((tab) => {
+        if (tab === activeTab) return;
+        setTransitioning(true);
+        setTimeout(() => {
+          setActiveTab(tab);
+          setTransitionKey(k => k + 1);
+          setTransitioning(false);
+        }, 180);
+      }, [activeTab]);
+
+      // 骨架屏
+      if (loading) {
+        return (
+          <div style={{ position:'relative', zIndex:1, minHeight:'100vh' }}>
+            <div style={{ height:56, borderBottom:'1px solid rgba(255,255,255,0.05)', display:'flex', alignItems:'center', padding:'0 24px' }}>
+              <Skeleton w={120} h={24}/>
+            </div>
+            <div style={{ maxWidth:1280, margin:'80px auto 0', padding:'0 20px' }}>
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(200px, 1fr))', gap:14, marginBottom:20 }}>
+                {[1,2,3,4].map(i => <div key={i} className="glass-card" style={{ padding:20 }}><Skeleton w="60%" h={12}/><Skeleton w="80%" h={28} style={{ marginTop:10 }}/><Skeleton w="100%" h={36} style={{ marginTop:12 }}/></div>)}
+              </div>
+              <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr', gap:14 }}>
+                <div className="glass-card" style={{ padding:20 }}><Skeleton w="40%" h={14}/><Skeleton w="100%" h={120} style={{ marginTop:14 }}/></div>
+                <div className="glass-card" style={{ padding:20 }}><Skeleton w="50%" h={14}/><div style={{ display:'flex', justifyContent:'center', marginTop:14 }}><Skeleton w={100} h={100} style={{ borderRadius:'50%' }}/></div></div>
+              </div>
+            </div>
+          </div>
+        );
+      }
 
       const renderContent = () => {
         switch (activeTab) {
-          case 'dashboard': return <Dashboard key="d"/>;
-          case 'rooms': return <RoomManagement key="r"/>;
-          case 'bookings': return <BookingManagement key="b"/>;
-          case 'guests': return <GuestManagement key="g"/>;
-          case 'analytics': return <Analytics key="a"/>;
-          default: return <Dashboard key="d"/>;
+          case 'dashboard': return <Dashboard/>;
+          case 'rooms': return <RoomManagement/>;
+          case 'bookings': return <BookingManagement/>;
+          case 'guests': return <GuestManagement/>;
+          case 'analytics': return <Analytics/>;
+          default: return <Dashboard/>;
         }
       };
 
-      // 键盘导航
-      useEffect(() => {
-        const handler = (e) => {
-          if (e.key === 'Escape') {
-            // 关闭可能的弹窗 - handled by individual components
-          }
-        };
-        window.addEventListener('keydown', handler);
-        return () => window.removeEventListener('keydown', handler);
-      }, []);
-
       return (
-        <div style={{ position: 'relative', zIndex: 1, minHeight: '100vh' }}>
-          <ToastContainer/>
-          <Navbar activeTab={activeTab} onTabChange={setActiveTab}/>
-          <main style={{ maxWidth: 1400, margin: '0 auto', padding: '80px 24px 48px' }}>
-            {renderContent()}
+        <div style={{ position:'relative', zIndex:1, minHeight:'100vh' }}>
+          <ParticleBackground/>
+          <Navbar activeTab={activeTab} onTabChange={handleTabChange}/>
+          <main style={{ maxWidth:1280, margin:'0 auto', padding:'76px 20px 40px' }}>
+            <div key={transitionKey} className="page-transition-enter" style={{ opacity: transitioning ? 0 : undefined }}>
+              {renderContent()}
+            </div>
           </main>
+          <ToastContainer/>
         </div>
       );
     };
 
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
   </script>
 </body>
 </html>

@@ -1,0 +1,487 @@
+- generic [ref=f2e3]:
+  - navigation [ref=f2e32]:
+    - generic [ref=f2e34]:
+      - generic [ref=f2e35]:
+        - generic [ref=f2e36]:
+          - img [ref=f2e38]
+          - generic [ref=f2e40]: 星海智店
+        - generic [ref=f2e41]:
+          - button "运营总览" [ref=f2e42] [cursor=pointer]
+          - button "客房管理" [active] [ref=f2e43] [cursor=pointer]
+          - button "预订管理 3" [ref=f2e44] [cursor=pointer]:
+            - text: 预订管理
+            - generic [ref=f2e45]: "3"
+          - button "客户管理" [ref=f2e46] [cursor=pointer]
+          - button "数据分析" [ref=f2e47] [cursor=pointer]
+      - generic [ref=f2e51] [cursor=pointer]:
+        - generic [ref=f2e52]: 李
+        - generic [ref=f2e53]:
+          - generic [ref=f2e54]: 李经理
+          - generic [ref=f2e55]: 超级管理员
+        - img [ref=f2e56]
+  - main [ref=f2e58]:
+    - generic [ref=f2e285]:
+      - generic [ref=f2e286]:
+        - generic [ref=f2e287]:
+          - button "全部 12" [ref=f2e288] [cursor=pointer]
+          - button "空闲 4" [ref=f2e289] [cursor=pointer]
+          - button "已入住 4" [ref=f2e290] [cursor=pointer]
+          - button "打扫中 2" [ref=f2e291] [cursor=pointer]
+          - button "维修中 1" [ref=f2e292] [cursor=pointer]
+        - generic [ref=f2e293]:
+          - button [ref=f2e294] [cursor=pointer]:
+            - img [ref=f2e295]
+          - button [ref=f2e297] [cursor=pointer]:
+            - img [ref=f2e298]
+      - generic [ref=f2e303]:
+        - generic [ref=f2e304]:
+          - generic [ref=f2e305]:
+            - heading "8F" [level=3] [ref=f2e307]
+            - generic [ref=f2e308]: 2间客房 · 1间空闲
+          - generic [ref=f2e309]:
+            - text: 该层营收预估
+            - generic [ref=f2e310]: ¥25,600
+        - generic:
+          - generic:
+            - generic:
+              - generic [ref=f2e311] [cursor=pointer]:
+                - generic [ref=f2e312]:
+                  - generic [ref=f2e313]:
+                    - generic [ref=f2e314]: "8801"
+                    - generic [ref=f2e315]: 总统套房
+                  - generic [ref=f2e316]: 已入住
+                - generic [ref=f2e318]:
+                  - generic [ref=f2e319]: 张
+                  - generic [ref=f2e320]:
+                    - generic [ref=f2e321]: 张三丰
+                    - generic [ref=f2e322]: 2/3晚
+                - generic [ref=f2e325]:
+                  - img [ref=f2e326]
+                  - img [ref=f2e330]
+                  - img [ref=f2e333]
+                  - img [ref=f2e336]
+                - generic [ref=f2e340]:
+                  - generic [ref=f2e341]: ¥12800/晚
+                  - generic [ref=f2e342]: 07-02 - 07-05
+                - generic [ref=f2e343]: 点击翻转查看详情 →
+              - generic [ref=f2e344]:
+                - generic [ref=f2e345]:
+                  - generic [ref=f2e346]: "8801"
+                  - button [ref=f2e347] [cursor=pointer]:
+                    - img [ref=f2e348]
+                - generic [ref=f2e351]: 总统套房 · 8F
+                - generic [ref=f2e352]: ¥12800/晚
+                - generic [ref=f2e353]: 已入住
+                - generic [ref=f2e354]:
+                  - generic [ref=f2e355]: 当前客人
+                  - generic [ref=f2e356]: 张三丰
+                  - generic [ref=f2e357]: 07-02 → 07-05
+                - generic [ref=f2e358]:
+                  - generic [ref=f2e359]: 设施
+                  - generic [ref=f2e360]:
+                    - img [ref=f2e361]
+                    - img [ref=f2e365]
+                    - img [ref=f2e368]
+                    - img [ref=f2e371]
+                - generic [ref=f2e375]:
+                  - button "办理入住" [ref=f2e376] [cursor=pointer]
+                  - button "办理退房" [ref=f2e377] [cursor=pointer]
+          - generic:
+            - generic:
+              - generic [ref=f2e378] [cursor=pointer]:
+                - generic [ref=f2e379]:
+                  - generic [ref=f2e380]:
+                    - generic [ref=f2e381]: "8802"
+                    - generic [ref=f2e382]: 总统套房
+                  - generic [ref=f2e383]: 空闲
+                - generic [ref=f2e384]:
+                  - img [ref=f2e385]
+                  - img [ref=f2e389]
+                  - img [ref=f2e392]
+                  - img [ref=f2e395]
+                - generic [ref=f2e400]: ¥12800/晚
+                - generic [ref=f2e401]: 点击翻转查看详情 →
+              - generic [ref=f2e402]:
+                - generic [ref=f2e403]:
+                  - generic [ref=f2e404]: "8802"
+                  - button [ref=f2e405] [cursor=pointer]:
+                    - img [ref=f2e406]
+                - generic [ref=f2e409]: 总统套房 · 8F
+                - generic [ref=f2e410]: ¥12800/晚
+                - generic [ref=f2e411]: 空闲
+                - generic [ref=f2e412]:
+                  - generic [ref=f2e413]: 设施
+                  - generic [ref=f2e414]:
+                    - img [ref=f2e415]
+                    - img [ref=f2e419]
+                    - img [ref=f2e422]
+                    - img [ref=f2e425]
+                - generic [ref=f2e429]:
+                  - button "办理入住" [ref=f2e430] [cursor=pointer]
+                  - button "办理退房" [ref=f2e431] [cursor=pointer]
+      - generic [ref=f2e432]:
+        - generic [ref=f2e433]:
+          - generic [ref=f2e434]:
+            - heading "7F" [level=3] [ref=f2e436]
+            - generic [ref=f2e437]: 2间客房 · 0间空闲
+          - generic [ref=f2e438]:
+            - text: 该层营收预估
+            - generic [ref=f2e439]: ¥11,200
+        - generic:
+          - generic:
+            - generic:
+              - generic [ref=f2e440] [cursor=pointer]:
+                - generic [ref=f2e441]:
+                  - generic [ref=f2e442]:
+                    - generic [ref=f2e443]: "7708"
+                    - generic [ref=f2e444]: 行政套房
+                  - generic [ref=f2e445]: 已入住
+                - generic [ref=f2e447]:
+                  - generic [ref=f2e448]: 赵
+                  - generic [ref=f2e449]:
+                    - generic [ref=f2e450]: 赵小丽
+                    - generic [ref=f2e451]: 2/4晚
+                - generic [ref=f2e454]:
+                  - img [ref=f2e455]
+                  - img [ref=f2e459]
+                  - img [ref=f2e462]
+                - generic [ref=f2e465]:
+                  - generic [ref=f2e466]: ¥5600/晚
+                  - generic [ref=f2e467]: 07-02 - 07-06
+                - generic [ref=f2e468]: 点击翻转查看详情 →
+              - generic [ref=f2e469]:
+                - generic [ref=f2e470]:
+                  - generic [ref=f2e471]: "7708"
+                  - button [ref=f2e472] [cursor=pointer]:
+                    - img [ref=f2e473]
+                - generic [ref=f2e476]: 行政套房 · 7F
+                - generic [ref=f2e477]: ¥5600/晚
+                - generic [ref=f2e478]: 已入住
+                - generic [ref=f2e479]:
+                  - generic [ref=f2e480]: 当前客人
+                  - generic [ref=f2e481]: 赵小丽
+                  - generic [ref=f2e482]: 07-02 → 07-06
+                - generic [ref=f2e483]:
+                  - generic [ref=f2e484]: 设施
+                  - generic [ref=f2e485]:
+                    - img [ref=f2e486]
+                    - img [ref=f2e490]
+                    - img [ref=f2e493]
+                - generic [ref=f2e496]:
+                  - button "办理入住" [ref=f2e497] [cursor=pointer]
+                  - button "办理退房" [ref=f2e498] [cursor=pointer]
+          - generic:
+            - generic:
+              - generic [ref=f2e499] [cursor=pointer]:
+                - generic [ref=f2e500]:
+                  - generic [ref=f2e501]:
+                    - generic [ref=f2e502]: "7705"
+                    - generic [ref=f2e503]: 行政套房
+                  - generic [ref=f2e504]: 打扫中
+                - generic [ref=f2e505]:
+                  - img [ref=f2e506]
+                  - img [ref=f2e510]
+                  - img [ref=f2e513]
+                - generic [ref=f2e517]: ¥5600/晚
+                - generic [ref=f2e518]: 点击翻转查看详情 →
+              - generic [ref=f2e519]:
+                - generic [ref=f2e520]:
+                  - generic [ref=f2e521]: "7705"
+                  - button [ref=f2e522] [cursor=pointer]:
+                    - img [ref=f2e523]
+                - generic [ref=f2e526]: 行政套房 · 7F
+                - generic [ref=f2e527]: ¥5600/晚
+                - generic [ref=f2e528]: 打扫中
+                - generic [ref=f2e529]:
+                  - generic [ref=f2e530]: 设施
+                  - generic [ref=f2e531]:
+                    - img [ref=f2e532]
+                    - img [ref=f2e536]
+                    - img [ref=f2e539]
+                - generic [ref=f2e542]:
+                  - button "办理入住" [ref=f2e543] [cursor=pointer]
+                  - button "办理退房" [ref=f2e544] [cursor=pointer]
+      - generic [ref=f2e545]:
+        - generic [ref=f2e546]:
+          - generic [ref=f2e547]:
+            - heading "6F" [level=3] [ref=f2e549]
+            - generic [ref=f2e550]: 2间客房 · 1间空闲
+          - generic [ref=f2e551]:
+            - text: 该层营收预估
+            - generic [ref=f2e552]: ¥3,360
+        - generic:
+          - generic:
+            - generic:
+              - generic [ref=f2e553] [cursor=pointer]:
+                - generic [ref=f2e554]:
+                  - generic [ref=f2e555]:
+                    - generic [ref=f2e556]: "6605"
+                    - generic [ref=f2e557]: 豪华大床房
+                  - generic [ref=f2e558]: 已预订
+                - generic [ref=f2e560]:
+                  - generic [ref=f2e561]: 李
+                  - generic [ref=f2e563]: 李思思
+                - generic [ref=f2e564]:
+                  - img [ref=f2e565]
+                  - img [ref=f2e569]
+                - generic [ref=f2e573]: ¥1680/晚
+                - generic [ref=f2e574]: 点击翻转查看详情 →
+              - generic [ref=f2e575]:
+                - generic [ref=f2e576]:
+                  - generic [ref=f2e577]: "6605"
+                  - button [ref=f2e578] [cursor=pointer]:
+                    - img [ref=f2e579]
+                - generic [ref=f2e582]: 豪华大床房 · 6F
+                - generic [ref=f2e583]: ¥1680/晚
+                - generic [ref=f2e584]: 已预订
+                - generic [ref=f2e585]:
+                  - generic [ref=f2e586]: 当前客人
+                  - generic [ref=f2e587]: 李思思
+                - generic [ref=f2e588]:
+                  - generic [ref=f2e589]: 设施
+                  - generic [ref=f2e590]:
+                    - img [ref=f2e591]
+                    - img [ref=f2e595]
+                - generic [ref=f2e598]:
+                  - button "办理入住" [ref=f2e599] [cursor=pointer]
+                  - button "办理退房" [ref=f2e600] [cursor=pointer]
+          - generic:
+            - generic:
+              - generic [ref=f2e601] [cursor=pointer]:
+                - generic [ref=f2e602]:
+                  - generic [ref=f2e603]:
+                    - generic [ref=f2e604]: "6602"
+                    - generic [ref=f2e605]: 豪华大床房
+                  - generic [ref=f2e606]: 空闲
+                - generic [ref=f2e607]:
+                  - img [ref=f2e608]
+                  - img [ref=f2e612]
+                - generic [ref=f2e616]: ¥1680/晚
+                - generic [ref=f2e617]: 点击翻转查看详情 →
+              - generic [ref=f2e618]:
+                - generic [ref=f2e619]:
+                  - generic [ref=f2e620]: "6602"
+                  - button [ref=f2e621] [cursor=pointer]:
+                    - img [ref=f2e622]
+                - generic [ref=f2e625]: 豪华大床房 · 6F
+                - generic [ref=f2e626]: ¥1680/晚
+                - generic [ref=f2e627]: 空闲
+                - generic [ref=f2e628]:
+                  - generic [ref=f2e629]: 设施
+                  - generic [ref=f2e630]:
+                    - img [ref=f2e631]
+                    - img [ref=f2e635]
+                - generic [ref=f2e638]:
+                  - button "办理入住" [ref=f2e639] [cursor=pointer]
+                  - button "办理退房" [ref=f2e640] [cursor=pointer]
+      - generic [ref=f2e641]:
+        - generic [ref=f2e642]:
+          - generic [ref=f2e643]:
+            - heading "5F" [level=3] [ref=f2e645]
+            - generic [ref=f2e646]: 2间客房 · 0间空闲
+          - generic [ref=f2e647]:
+            - text: 该层营收预估
+            - generic [ref=f2e648]: ¥4,800
+        - generic:
+          - generic:
+            - generic:
+              - generic [ref=f2e649] [cursor=pointer]:
+                - generic [ref=f2e650]:
+                  - generic [ref=f2e651]:
+                    - generic [ref=f2e652]: "5512"
+                    - generic [ref=f2e653]: 商务双床房
+                  - generic [ref=f2e654]: 已入住
+                - generic [ref=f2e656]:
+                  - generic [ref=f2e657]: 王
+                  - generic [ref=f2e658]:
+                    - generic [ref=f2e659]: 王大明
+                    - generic [ref=f2e660]: 2/2晚
+                - generic [ref=f2e663]:
+                  - img [ref=f2e664]
+                  - img [ref=f2e668]
+                  - img [ref=f2e671]
+                - generic [ref=f2e675]:
+                  - generic [ref=f2e676]: ¥2400/晚
+                  - generic [ref=f2e677]: 07-01 - 07-03
+                - generic [ref=f2e678]: 点击翻转查看详情 →
+              - generic [ref=f2e679]:
+                - generic [ref=f2e680]:
+                  - generic [ref=f2e681]: "5512"
+                  - button [ref=f2e682] [cursor=pointer]:
+                    - img [ref=f2e683]
+                - generic [ref=f2e686]: 商务双床房 · 5F
+                - generic [ref=f2e687]: ¥2400/晚
+                - generic [ref=f2e688]: 已入住
+                - generic [ref=f2e689]:
+                  - generic [ref=f2e690]: 当前客人
+                  - generic [ref=f2e691]: 王大明
+                  - generic [ref=f2e692]: 07-01 → 07-03
+                - generic [ref=f2e693]:
+                  - generic [ref=f2e694]: 设施
+                  - generic [ref=f2e695]:
+                    - img [ref=f2e696]
+                    - img [ref=f2e700]
+                    - img [ref=f2e703]
+                - generic [ref=f2e707]:
+                  - button "办理入住" [ref=f2e708] [cursor=pointer]
+                  - button "办理退房" [ref=f2e709] [cursor=pointer]
+          - generic:
+            - generic:
+              - generic [ref=f2e710] [cursor=pointer]:
+                - generic [ref=f2e711]:
+                  - generic [ref=f2e712]:
+                    - generic [ref=f2e713]: "5508"
+                    - generic [ref=f2e714]: 商务双床房
+                  - generic [ref=f2e715]: 维修中
+                - generic [ref=f2e716]:
+                  - img [ref=f2e717]
+                  - img [ref=f2e721]
+                  - img [ref=f2e724]
+                - generic [ref=f2e729]: ¥2400/晚
+                - generic [ref=f2e730]: 点击翻转查看详情 →
+              - generic [ref=f2e731]:
+                - generic [ref=f2e732]:
+                  - generic [ref=f2e733]: "5508"
+                  - button [ref=f2e734] [cursor=pointer]:
+                    - img [ref=f2e735]
+                - generic [ref=f2e738]: 商务双床房 · 5F
+                - generic [ref=f2e739]: ¥2400/晚
+                - generic [ref=f2e740]: 维修中
+                - generic [ref=f2e741]:
+                  - generic [ref=f2e742]: 设施
+                  - generic [ref=f2e743]:
+                    - img [ref=f2e744]
+                    - img [ref=f2e748]
+                    - img [ref=f2e751]
+                - generic [ref=f2e755]:
+                  - button "办理入住" [ref=f2e756] [cursor=pointer]
+                  - button "办理退房" [ref=f2e757] [cursor=pointer]
+      - generic [ref=f2e758]:
+        - generic [ref=f2e759]:
+          - generic [ref=f2e760]:
+            - heading "4F" [level=3] [ref=f2e762]
+            - generic [ref=f2e763]: 2间客房 · 1间空闲
+          - generic [ref=f2e764]:
+            - text: 该层营收预估
+            - generic [ref=f2e765]: ¥1,760
+        - generic:
+          - generic:
+            - generic:
+              - generic [ref=f2e766] [cursor=pointer]:
+                - generic [ref=f2e767]:
+                  - generic [ref=f2e768]:
+                    - generic [ref=f2e769]: "4402"
+                    - generic [ref=f2e770]: 标准大床房
+                  - generic [ref=f2e771]: 空闲
+                - img [ref=f2e773]
+                - generic [ref=f2e778]: ¥880/晚
+                - generic [ref=f2e779]: 点击翻转查看详情 →
+              - generic [ref=f2e780]:
+                - generic [ref=f2e781]:
+                  - generic [ref=f2e782]: "4402"
+                  - button [ref=f2e783] [cursor=pointer]:
+                    - img [ref=f2e784]
+                - generic [ref=f2e787]: 标准大床房 · 4F
+                - generic [ref=f2e788]: ¥880/晚
+                - generic [ref=f2e789]: 空闲
+                - generic [ref=f2e790]:
+                  - generic [ref=f2e791]: 设施
+                  - img [ref=f2e793]
+                - generic [ref=f2e797]:
+                  - button "办理入住" [ref=f2e798] [cursor=pointer]
+                  - button "办理退房" [ref=f2e799] [cursor=pointer]
+          - generic:
+            - generic:
+              - generic [ref=f2e800] [cursor=pointer]:
+                - generic [ref=f2e801]:
+                  - generic [ref=f2e802]:
+                    - generic [ref=f2e803]: "4406"
+                    - generic [ref=f2e804]: 标准大床房
+                  - generic [ref=f2e805]: 已入住
+                - generic [ref=f2e807]:
+                  - generic [ref=f2e808]: 陈
+                  - generic [ref=f2e809]:
+                    - generic [ref=f2e810]: 陈志远
+                    - generic [ref=f2e811]: 1/1晚
+                - img [ref=f2e815]
+                - generic [ref=f2e819]:
+                  - generic [ref=f2e820]: ¥880/晚
+                  - generic [ref=f2e821]: 07-04 - 07-05
+                - generic [ref=f2e822]: 点击翻转查看详情 →
+              - generic [ref=f2e823]:
+                - generic [ref=f2e824]:
+                  - generic [ref=f2e825]: "4406"
+                  - button [ref=f2e826] [cursor=pointer]:
+                    - img [ref=f2e827]
+                - generic [ref=f2e830]: 标准大床房 · 4F
+                - generic [ref=f2e831]: ¥880/晚
+                - generic [ref=f2e832]: 已入住
+                - generic [ref=f2e833]:
+                  - generic [ref=f2e834]: 当前客人
+                  - generic [ref=f2e835]: 陈志远
+                  - generic [ref=f2e836]: 07-04 → 07-05
+                - generic [ref=f2e837]:
+                  - generic [ref=f2e838]: 设施
+                  - img [ref=f2e840]
+                - generic [ref=f2e844]:
+                  - button "办理入住" [ref=f2e845] [cursor=pointer]
+                  - button "办理退房" [ref=f2e846] [cursor=pointer]
+      - generic [ref=f2e847]:
+        - generic [ref=f2e848]:
+          - generic [ref=f2e849]:
+            - heading "3F" [level=3] [ref=f2e851]
+            - generic [ref=f2e852]: 2间客房 · 1间空闲
+          - generic [ref=f2e853]:
+            - text: 该层营收预估
+            - generic [ref=f2e854]: ¥960
+        - generic:
+          - generic:
+            - generic:
+              - generic [ref=f2e855] [cursor=pointer]:
+                - generic [ref=f2e856]:
+                  - generic [ref=f2e857]:
+                    - generic [ref=f2e858]: "3301"
+                    - generic [ref=f2e859]: 经济单人间
+                  - generic [ref=f2e860]: 空闲
+                - img [ref=f2e862]
+                - generic [ref=f2e867]: ¥480/晚
+                - generic [ref=f2e868]: 点击翻转查看详情 →
+              - generic [ref=f2e869]:
+                - generic [ref=f2e870]:
+                  - generic [ref=f2e871]: "3301"
+                  - button [ref=f2e872] [cursor=pointer]:
+                    - img [ref=f2e873]
+                - generic [ref=f2e876]: 经济单人间 · 3F
+                - generic [ref=f2e877]: ¥480/晚
+                - generic [ref=f2e878]: 空闲
+                - generic [ref=f2e879]:
+                  - generic [ref=f2e880]: 设施
+                  - img [ref=f2e882]
+                - generic [ref=f2e886]:
+                  - button "办理入住" [ref=f2e887] [cursor=pointer]
+                  - button "办理退房" [ref=f2e888] [cursor=pointer]
+          - generic:
+            - generic:
+              - generic [ref=f2e889] [cursor=pointer]:
+                - generic [ref=f2e890]:
+                  - generic [ref=f2e891]:
+                    - generic [ref=f2e892]: "3304"
+                    - generic [ref=f2e893]: 经济单人间
+                  - generic [ref=f2e894]: 打扫中
+                - img [ref=f2e896]
+                - generic [ref=f2e901]: ¥480/晚
+                - generic [ref=f2e902]: 点击翻转查看详情 →
+              - generic [ref=f2e903]:
+                - generic [ref=f2e904]:
+                  - generic [ref=f2e905]: "3304"
+                  - button [ref=f2e906] [cursor=pointer]:
+                    - img [ref=f2e907]
+                - generic [ref=f2e910]: 经济单人间 · 3F
+                - generic [ref=f2e911]: ¥480/晚
+                - generic [ref=f2e912]: 打扫中
+                - generic [ref=f2e913]:
+                  - generic [ref=f2e914]: 设施
+                  - img [ref=f2e916]
+                - generic [ref=f2e920]:
+                  - button "办理入住" [ref=f2e921] [cursor=pointer]
+                  - button "办理退房" [ref=f2e922] [cursor=pointer]
